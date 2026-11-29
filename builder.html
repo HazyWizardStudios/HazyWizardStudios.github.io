@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Builder · Crown and Blood · Hazy Wizard Studios</title>
+    <meta name="description" content="Build a Crown and Blood character in your browser: choose origin, background and class, spend 24 stat points and print your sheet.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="Character Builder · Crown and Blood · Hazy Wizard Studios">
+    <meta property="og:description" content="Build a Crown and Blood character in your browser: choose origin, background and class, spend 24 stat points and print your sheet.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/builder.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+</head>
+<body data-page="crown">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+        <section class="pageHero noPrint" style="position:relative;overflow:hidden">
+            <div class="sunburst"></div>
+            <div class="wrap stack" style="position:relative">
+                <p class="eyebrow">Crown and Blood</p>
+                <h1 class="goldText">Character Builder</h1>
+                <p class="lede">Choose who your hero is, spend <strong>24 points</strong> across six stats (8 to 18 each) and watch the fifteen secondary stats take shape.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:0">
+            <form class="wrap grid" id="characterForm" style="gap:2rem">
+<!--Identity-->
+                <div class="card">
+                    <h3>Identity</h3>
+                    <div class="grid grid2" style="gap:1rem">
+                        <div class="field"><label for="name">Name</label><input type="text" id="name" maxlength="24" placeholder="Unnamed hero"></div>
+                        <div class="field"><label for="class">Starting class</label><select id="class">
+                            <option>Fighter</option><option>Ranger</option><option>Rogue</option><option>Bard</option>
+                            <option>Mage</option><option>Druid</option><option>Cleric</option><option>Paladin</option></select></div>
+                        <div class="field"><label for="origin">Origin</label><select id="origin">
+                            <option>Freehold</option><option>Forest</option><option>Lavosi</option><option>Mages</option><option>Outsider</option></select></div>
+                        <div class="field"><label for="background">Background</label><select id="background">
+                            <option>Athlete</option><option>Noble</option><option>Outsider</option><option>Peasant</option><option>Scholar</option><option>Thief</option></select></div>
+                        <div class="field"><label for="trait">Trait</label><select id="trait">
+                            <option>Void-Touched</option><option>Elf-Blooded</option></select></div>
+                        <div class="field"><label for="covenant">Covenant</label><select id="covenant">
+                            <option>None</option><option>Dragon Covenant</option><option>Green Goblet Covenant</option></select></div>
+                    </div>
+                </div>
+
+<!--Stats-->
+                <div class="grid grid2" style="align-items:start">
+                    <div class="card">
+                        <div class="row" style="justify-content:space-between"><h3>Primary stats</h3><span class="badge" id="pointsBadge">24 points left</span></div>
+                        <div id="primaryStats" class="statList"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Secondary stats</h3>
+                        <dl id="secondaryStats" class="secondaryGrid"></dl>
+                    </div>
+                </div>
+
+                <div class="row noPrint">
+                    <button class="btn btnGold" type="button" id="printSheet">Print / save as PDF</button>
+                    <button class="btn" type="button" id="saveSheet">Save in this browser</button>
+                    <button class="btn" type="button" id="resetSheet">Reset</button>
+                    <a class="btn" href="wiki.html?p=cb-character-creation">Creation rules</a>
+                </div>
+            </form>
+        </section>
+    </main>
+<!--Footer-->
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+    <script src="hazy-builder.js"></script>
+</body>
+</html>

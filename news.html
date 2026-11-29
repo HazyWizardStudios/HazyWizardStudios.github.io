@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News · Hazy Wizard Studios</title>
+    <meta name="description" content="Dispatches from Hazy Wizard Studios: development updates on The Meridian, Only Guns, Spooky Investigation and more.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="News · Hazy Wizard Studios">
+    <meta property="og:description" content="Dispatches from Hazy Wizard Studios: development updates on The Meridian, Only Guns, Spooky Investigation and more.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/news.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+</head>
+<body data-page="news">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+<!--Hero-->
+        <section class="pageHero" style="position:relative;overflow:hidden">
+            <div class="sunburst"></div>
+            <div class="wrap stack" style="position:relative">
+                <p class="eyebrow">Dispatches</p>
+                <h1 class="goldText">News</h1>
+                <p class="lede">Well met, traveller! Here's what's been happening in the workshop.</p>
+            </div>
+        </section>
+
+<!--News list
+    To add a post: copy one <article class="newsItem"> block to the TOP of the list.
+    The home page automatically shows the newest three. -->
+        <section class="section" style="padding-top:1rem">
+            <div class="wrap split splitWide" style="align-items:start">
+                <div class="newsList">
+                    <article class="newsItem">
+                        <time datetime="2026-11-29">November 29, 2026</time>
+                        <h3><a href="index.html">A new home, fit for a wizard</a></h3>
+                        <p>The website has been rebuilt from the ground up in gold and art deco. New: <a href="meridian.html">The Meridian</a> takes center stage, a <a href="wiki.html">wiki</a> for Crown and Blood and The Meridian, member accounts, the 3D <a href="lair.html">Wizard's Lair</a>, and the first cabinet in our upcoming <a href="arcade.html">Arcade</a>.</p>
+                    </article>
+                    <article class="newsItem">
+                        <time datetime="2026-01-17">January 17, 2026</time>
+                        <h3><a href="only-guns.html">Only Guns internal demo</a></h3>
+                        <p>We have an internal demo of <a href="only-guns.html">Only Guns</a>! Follow us on Discord and social media to hear when the public demo is ready.</p>
+                    </article>
+                    <article class="newsItem">
+                        <time datetime="2024-07-30">July 30, 2024</time>
+                        <h3><a href="crown-and-blood.html">Crown and Blood rules update</a></h3>
+                        <p>The player rules got a big update, and the character builder now calculates all fifteen secondary stats.</p>
+                    </article>
+                </div>
+                <aside class="card reveal" style="margin-top:2rem">
+                    <p class="eyebrow">Never miss a demo</p>
+                    <h3>Demos land on Discord first</h3>
+                    <p>Join the server to playtest builds and chat with the team.</p>
+                    <a class="btn btnGold" data-link="discordInvite" href="#" target="_blank" rel="noopener">Join the Discord</a>
+                </aside>
+            </div>
+        </section>
+    </main>
+<!--Footer-->
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki · Hazy Wizard Studios</title>
+    <meta name="description" content="The Hazy Wizard Studios wiki: Crown and Blood rules and The Meridian. Maintained by studio officers.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="Wiki · Hazy Wizard Studios">
+    <meta property="og:description" content="The Hazy Wizard Studios wiki: Crown and Blood rules and The Meridian. Maintained by studio officers.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/wiki.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+</head>
+<body data-page="wiki">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+<!--Wiki-->
+        <div class="wrap">
+            <div class="wikiLayout">
+<!--Sidebar-->
+                <aside class="wikiSide" aria-label="Wiki pages">
+                    <div>
+                        <p class="eyebrow">The Grand Library</p>
+                        <h1 style="font-family:var(--font-head);font-size:2rem;margin-top:.4rem">Wiki</h1>
+                    </div>
+                    <div class="tabs" role="tablist" id="wikiTabs">
+                        <button type="button" role="tab" data-cat="crown-and-blood">Crown &amp; Blood</button>
+                        <button type="button" role="tab" data-cat="meridian">Meridian</button>
+                    </div>
+                    <details id="wikiPagesBox" class="wikiPagesBox" open>
+                        <summary>Pages</summary>
+                        <label class="srOnly" for="wikiSearch">Search the wiki</label>
+                        <input id="wikiSearch" class="input" type="search" placeholder="Search pages…">
+                        <ul class="wikiNav" id="wikiNav"></ul>
+                    </details>
+                    <button id="newPageButton" class="btn btnSmall" type="button" hidden>+ New page</button>
+                    <div id="seedNotice" class="notice" hidden></div>
+                </aside>
+
+<!--Article / editor-->
+                <section aria-live="polite">
+                    <div class="wikiToolbar">
+                        <span class="wikiMeta" id="wikiMeta"></span>
+                        <div class="row">
+                            <button id="historyButton" class="btn btnSmall" type="button" hidden>History</button>
+                            <button id="editButton" class="btn btnSmall btnGold" type="button" hidden>Edit page</button>
+                            <button id="deleteButton" class="btn btnSmall btnDanger" type="button" hidden>Delete</button>
+                        </div>
+                    </div>
+                    <article id="wikiArticle" class="prose"><p class="dim">Opening the library…</p></article>
+
+                    <form id="wikiEditor" hidden>
+                        <div class="grid grid2">
+                            <div class="field"><label for="editTitle">Title</label><input id="editTitle" required maxlength="120"></div>
+                            <div class="grid grid2">
+                                <div class="field"><label for="editCategory">Section</label>
+                                    <select id="editCategory"><option value="crown-and-blood">Crown and Blood</option><option value="meridian">The Meridian</option></select></div>
+                                <div class="field"><label for="editOrder">Order</label><input id="editOrder" type="number" min="1" max="999" value="50"></div>
+                            </div>
+                        </div>
+                        <div class="editorGrid" style="margin-top:1rem">
+                            <div class="field"><label for="editBody">Content (Markdown)</label><textarea id="editBody" spellcheck="true"></textarea></div>
+                            <div class="field"><label>Preview</label><div id="editPreview" class="editorPreview prose"></div></div>
+                        </div>
+                        <p class="mono dim" style="margin-top:.8rem">Markdown: # Heading, **bold**, *italic*, - lists, | tables |, [link](wiki.html?p=page-name)</p>
+                        <div class="row" style="margin-top:1rem">
+                            <button class="btn btnGold" type="submit">Save page</button>
+                            <button class="btn" type="button" id="cancelEdit">Cancel</button>
+                        </div>
+                    </form>
+
+                    <div id="wikiHistory" hidden>
+                        <h2 style="font-size:1.6rem;margin-bottom:1rem">Page history</h2>
+                        <div class="tableWrap"><table class="table"><thead><tr><th>Saved</th><th>By</th><th>Title</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div>
+                        <button class="btn btnSmall" type="button" id="closeHistory" style="margin-top:1rem">Back to page</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+<!--Footer-->
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+    <script src="vendor/marked.min.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="data/wiki-seed.js"></script>
+    <script src="hazy-wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+rules_version = '2';
+
+// ============================================================
+// Hazy Wizard Studios — Firestore security rules
+// These rules are what actually protect the wiki and roles;
+// the buttons hidden in the website are only cosmetic.
+// Deploy:  firebase deploy --only firestore:rules
+// ============================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+
+    // Owner accounts are always admins (keep in sync with hazy-config.js ownerEmails)
+    function isOwner() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['hazywizardstudios@gmail.com'];
+    }
+
+    function myRole() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : 'none';
+    }
+    function isAdmin()   { return isOwner() || (signedIn() && myRole() == 'admin'); }
+    function isOfficer() { return isAdmin() || (signedIn() && myRole() == 'officer'); }
+
+    // ---------- user profiles ----------
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // A new user can only create their own profile, always as a member
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'member'
+        && request.resource.data.keys().hasOnly(['displayName','photoURL','provider','role','createdAt']);
+
+      // Users may change their name/photo but never their own role
+      allow update: if (signedIn() && request.auth.uid == uid
+                        && request.resource.data.role == resource.data.role
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','photoURL']))
+                    // Admins may change ONLY the role of anyone
+                    || (isAdmin()
+                        && request.resource.data.role in ['member','officer','admin']
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role']));
+
+      allow delete: if isAdmin();
+
+      // Private contact info (email): visible to the user and admins only
+      match /private/{doc} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // ---------- wiki ----------
+    match /wiki/{slug} {
+      allow read: if true;   // anyone can read the wiki
+
+      allow create, update: if isOfficer()
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.category in ['crown-and-blood','meridian']
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string && request.resource.data.body.size() <= 200000;
+
+      allow delete: if isAdmin();
+
+      match /revisions/{rev} {
+        allow read: if isOfficer();
+        allow create: if isOfficer() && request.resource.data.savedBy == request.auth.uid;
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // ---------- arcade leaderboards ----------
+    // NOTE: scores sent straight from a browser can be faked by a
+    // determined player. Fine for fun boards; for prizes, verify
+    // scores in a Cloud Function instead.
+    match /arcade/{gameId}/scores/{scoreId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0 && request.resource.data.score < 1000000000
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40;
+      allow update, delete: if isAdmin();
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

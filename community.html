@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community · Hazy Wizard Studios</title>
+    <meta name="description" content="Join the Hazy Wizard Studios community on Discord, YouTube, Instagram and itch.io.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="Community · Hazy Wizard Studios">
+    <meta property="og:description" content="Join the Hazy Wizard Studios community on Discord, YouTube, Instagram and itch.io.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/community.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+</head>
+<body data-page="community">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+<!--Hero-->
+        <section class="pageHero" style="position:relative;overflow:hidden">
+            <div class="sunburst"></div>
+            <div class="wrap stack" style="position:relative">
+                <p class="eyebrow">Join the coven</p>
+                <h1 class="goldText">Community</h1>
+                <p class="lede">Chat with the team, playtest early builds, watch devlogs and see concept art.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:1rem">
+            <div class="wrap split" style="align-items:start">
+                <div class="grid">
+                    <a class="card reveal" data-link="discordInvite" href="#" target="_blank" rel="noopener">
+                        <h4>Discord</h4><h3>Chat and playtest</h3>
+                        <p>The heart of the community. Demos and test builds land here first.</p>
+                        <div class="cardFoot"><span>Join the server</span><span>↗</span></div>
+                    </a>
+                    <a class="card reveal" data-link="youtube" href="#" target="_blank" rel="noopener">
+                        <h4>YouTube</h4><h3>Watch the devlogs</h3>
+                        <p>Gameplay, development videos and behind-the-scenes looks at our games.</p>
+                        <div class="cardFoot"><span>@hazywizardstudios</span><span>↗</span></div>
+                    </a>
+                    <a class="card reveal" data-link="instagram" href="#" target="_blank" rel="noopener">
+                        <h4>Instagram</h4><h3>Concept art and more</h3>
+                        <p>Art, sketches and sneak peeks.</p>
+                        <div class="cardFoot"><span>@hazywizardstudios</span><span>↗</span></div>
+                    </a>
+                    <a class="card reveal" data-link="itch.studio" href="#" target="_blank" rel="noopener">
+                        <h4>itch.io</h4><h3>Play our demos</h3>
+                        <p>Downloads for our released demos, starting with Spooky Investigation.</p>
+                        <div class="cardFoot"><span>Hazy Wizard Studios</span><span>↗</span></div>
+                    </a>
+                </div>
+                <div class="stack reveal" style="margin-top:2rem">
+                    <p class="eyebrow">Who's online</p>
+                    <iframe id="discordFrame" title="Hazy Wizard Studios Discord server" loading="lazy" style="width:100%;height:500px;border:1px solid rgba(206,171,103,.4);background:var(--color-night)" allowtransparency="true" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+                    <p class="dim mono">Email: <a data-email href="#">hazywizardstudios@gmail.com</a></p>
+                </div>
+            </div>
+        </section>
+        <script>
+            document.addEventListener('DOMContentLoaded', function(){
+                $('#discordFrame').attr('src', 'https://discord.com/widget?id=' + HWS.config.discordServerId + '&theme=dark');
+            });
+        </script>
+    </main>
+<!--Footer-->
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+</body>
+</html>

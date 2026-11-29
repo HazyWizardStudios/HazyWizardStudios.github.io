@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wizard's Lair · Hazy Wizard Studios</title>
+    <meta name="description" content="Step inside the Hazy Wizard Studios lair: an interactive art deco observatory built with three.js. Drag to look around.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="The Wizard's Lair · Hazy Wizard Studios">
+    <meta property="og:description" content="Step inside the Hazy Wizard Studios lair: an interactive art deco observatory built with three.js. Drag to look around.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/lair-preview.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/lair.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body data-page="lair" class="lairPage">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+<!--Lair stage-->
+        <div id="lairStage">
+            <canvas id="lairCanvas" tabindex="0" aria-label="3D wizard's lair. Drag to look around. Use the Explore button to visit objects."></canvas>
+
+            <div class="lairHud lairTitle">
+                <div>
+                    <p class="eyebrow">Hazy Wizard Studios</p>
+                    <h1 class="goldText">The Wizard's Lair</h1>
+                </div>
+            </div>
+
+            <div class="lairHud lairHint" id="lairHint"><span class="dragIcon">✋</span>Drag to look around<br>Tap what glows</div>
+
+            <div class="lairLabel" id="lairLabel"></div>
+
+            <div class="lairHud lairCard" id="lairCard" role="dialog" aria-live="polite">
+                <p class="eyebrow" id="cardEyebrow"></p>
+                <h2 id="cardTitle"></h2>
+                <p id="cardText"></p>
+                <div class="row">
+                    <a class="btn btnGold btnSmall" id="cardLink" href="#">Go</a>
+                    <button class="btn btnSmall" type="button" id="cardClose">Close</button>
+                </div>
+            </div>
+
+            <div class="lairHud" id="poiMenu" aria-label="Points of interest"></div>
+
+            <div class="lairHud lairBar">
+                <div class="row" role="group" aria-label="Time of day">
+                    <button class="btn isActive" type="button" data-mood="midnight">Midnight</button>
+                    <button class="btn" type="button" data-mood="dusk">Dusk</button>
+                    <button class="btn" type="button" data-mood="arcane">Arcane</button>
+                </div>
+                <div class="row">
+                    <button class="btn" type="button" id="poiButton" aria-expanded="false" aria-controls="poiMenu">Explore ✦</button>
+                </div>
+            </div>
+        </div>
+        <script type="module" src="lair.js"></script>
+    </main>
+<!--Footer-->
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+</body>
+</html>

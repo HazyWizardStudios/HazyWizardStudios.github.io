@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Meridian · Hazy Wizard Studios</title>
+    <meta name="description" content="The Meridian is Hazy Wizard Studios' flagship JRPG: one day that keeps repeating, a stolen bell and a framed rogue. Inspired by Final Fantasy VI, built in three.js.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="The Meridian · Hazy Wizard Studios">
+    <meta property="og:description" content="The Meridian is Hazy Wizard Studios' flagship JRPG: one day that keeps repeating, a stolen bell and a framed rogue. Inspired by Final Fantasy VI, built in three.js.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/meridian.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+</head>
+<body data-page="meridian">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+<!--Hero-->
+        <section class="hero">
+            <div class="sunburst"></div>
+            <div class="wrap">
+                <div class="heroCopy">
+                    <p class="eyebrow">Flagship project · In development</p>
+                    <h1 class="goldText">The Meridian</h1>
+                    <p class="lede">The sun crosses the meridian, the bell tolls, and the day begins again. Only you remember.</p>
+                    <div class="row" style="margin-top:.6rem">
+                        <a class="btn btnGold" data-link="discordInvite" href="#" target="_blank" rel="noopener">Follow development</a>
+                        <a class="btn" href="wiki.html?p=meridian">Meridian wiki</a>
+                    </div>
+                </div>
+                <div class="heroArt reveal"><svg viewBox="0 0 400 500" role="img" aria-label="The Meridian emblem: a sun rising through an art deco arch, ringed by a clock face">
+    <defs>
+        <linearGradient id="emGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E8BE"/><stop offset=".5" stop-color="#CEAB67"/><stop offset="1" stop-color="#8A6E3C"/></linearGradient>
+        <linearGradient id="emSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0D12"/><stop offset=".55" stop-color="#16283A"/><stop offset="1" stop-color="#28606C"/></linearGradient>
+        <radialGradient id="emSun" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".45" stop-color="#E9C77E"/><stop offset="1" stop-color="#9A7A42"/></radialGradient>
+        <clipPath id="emArch"><path d="M60 480 V210 A140 140 0 0 1 340 210 V480 Z"/></clipPath>
+    </defs>
+    <!-- outer stepped arches -->
+    <path d="M24 496 V200 A176 176 0 0 1 376 200 V496" fill="none" stroke="url(#emGold)" stroke-width="1.2" opacity=".45"/>
+    <path d="M42 496 V205 A158 158 0 0 1 358 205 V496" fill="none" stroke="url(#emGold)" stroke-width="1.5" opacity=".7"/>
+    <path d="M24 300 H42 M24 380 H42 M358 300 H376 M358 380 H376" stroke="#8A6E3C" stroke-width="1.5"/>
+    <!-- window -->
+    <g clip-path="url(#emArch)">
+        <rect x="40" y="60" width="320" height="440" fill="url(#emSky)"/>
+        <g fill="#F6E2CA">
+            <circle cx="110" cy="150" r="1.4"/><circle cx="290" cy="130" r="1.2"/><circle cx="250" cy="190" r="1"/><circle cx="140" cy="215" r="1"/>
+            <circle cx="320" cy="230" r="1.4"/><circle cx="85" cy="250" r="1"/><circle cx="200" cy="105" r="1"/><circle cx="170" cy="160" r=".8"/>
+        </g>
+        <!-- sun rays -->
+        <g stroke="#CEAB67" stroke-width="1" opacity=".55" class="spinRev">
+            <line x1="200" y1="340" x2="200" y2="60"/><line x1="200" y1="340" x2="340" y2="98"/><line x1="200" y1="340" x2="60" y2="98"/>
+            <line x1="200" y1="340" x2="380" y2="200"/><line x1="200" y1="340" x2="20" y2="200"/><line x1="200" y1="340" x2="270" y2="70"/>
+            <line x1="200" y1="340" x2="130" y2="70"/><line x1="200" y1="340" x2="395" y2="290"/><line x1="200" y1="340" x2="5" y2="290"/>
+            <line x1="200" y1="340" x2="200" y2="620"/><line x1="200" y1="340" x2="60" y2="582"/><line x1="200" y1="340" x2="340" y2="582"/>
+        </g>
+        <circle cx="200" cy="340" r="78" fill="url(#emSun)"/>
+        <circle cx="200" cy="340" r="92" fill="none" stroke="#F1DCA4" stroke-width=".8" opacity=".6"/>
+        <!-- ziggurat mountains -->
+        <path d="M40 500 V392 H78 V376 H104 V360 H128 V376 H150 V396 H176 V412 H224 V396 H250 V372 H270 V352 H296 V372 H322 V388 H360 V500 Z" fill="#0E121A"/>
+        <path d="M40 392 H78 V376 H104 V360 H128 V376 H150 V396 H176 V412 H224 V396 H250 V372 H270 V352 H296 V372 H322 V388 H360" fill="none" stroke="url(#emGold)" stroke-width="1.4"/>
+        <!-- bell tower -->
+        <path d="M188 412 V330 L200 312 L212 330 V412 Z" fill="#0E121A" stroke="url(#emGold)" stroke-width="1.2"/>
+        <path d="M194 346 Q194 338 200 336 Q206 338 206 346 L208 352 H192 Z" fill="none" stroke="#CEAB67" stroke-width="1"/>
+        <path d="M40 440 H360 M40 460 H360" stroke="#8A6E3C" stroke-width=".8" opacity=".6"/>
+    </g>
+    <!-- the meridian line -->
+    <line x1="200" y1="128" x2="200" y2="496" stroke="#CEAB67" stroke-width=".8" stroke-dasharray="2 6" opacity=".7"/>
+    <!-- clock ring (time loop) -->
+    <g transform="translate(200 340)">
+        <circle r="128" fill="none" stroke="url(#emGold)" stroke-width="1.6"/>
+        <circle r="136" fill="none" stroke="#CEAB67" stroke-width="1" stroke-dasharray="1 9" class="spinRev"/>
+        <g stroke="#F1DCA4" stroke-width="2">
+            <line y1="-128" y2="-114"/><line y1="128" y2="114"/><line x1="-128" x2="-114"/><line x1="128" x2="114"/>
+        </g>
+        <g stroke="#CEAB67" stroke-width="1.2">
+            <line y1="-128" y2="-120" transform="rotate(30)"/><line y1="-128" y2="-120" transform="rotate(60)"/><line y1="-128" y2="-120" transform="rotate(120)"/>
+            <line y1="-128" y2="-120" transform="rotate(150)"/><line y1="-128" y2="-120" transform="rotate(210)"/><line y1="-128" y2="-120" transform="rotate(240)"/>
+            <line y1="-128" y2="-120" transform="rotate(300)"/><line y1="-128" y2="-120" transform="rotate(330)"/>
+        </g>
+        <g class="spinSlow">
+            <line y1="8" y2="-108" stroke="#F6E8BE" stroke-width="2"/>
+            <path d="M0 -122 L5 -110 L0 -104 L-5 -110 Z" fill="#F6E8BE"/>
+            <circle r="5" fill="#0B0D12" stroke="#F6E8BE" stroke-width="2"/>
+        </g>
+    </g>
+    <!-- hanging bell at the crown of the arch -->
+    <line x1="200" y1="70" x2="200" y2="88" stroke="#CEAB67" stroke-width="1.2"/>
+    <path d="M188 110 Q188 92 200 88 Q212 92 212 110 L216 118 H184 Z" fill="url(#emGold)"/>
+    <circle cx="200" cy="122" r="3" fill="#CEAB67"/>
+    <!-- plinth -->
+    <rect x="12" y="490" width="376" height="10" fill="url(#emGold)"/>
+</svg>
+</div>
+            </div>
+        </section>
+
+<!--Specs-->
+        <section class="wrap" style="margin-top:-1rem">
+            <dl class="specs reveal">
+                <div><dt>Genre</dt><dd>Story JRPG</dd></div>
+                <div><dt>Heart</dt><dd>Final Fantasy VI</dd></div>
+                <div><dt>Look</dt><dd>Low-poly 3D, tilted camera</dd></div>
+                <div><dt>Engine</dt><dd>three.js, in your browser</dd></div>
+            </dl>
+        </section>
+
+<!--Three hooks-->
+        <section class="section">
+            <div class="wrap">
+                <div class="sectionHead">
+                    <p class="eyebrow">The story</p>
+                    <h2>One day. Again and again.</h2>
+                    <p>Every loop is a chance to do it differently, and any loop can end in failure. What you learn carries forward.</p>
+                </div>
+                <div class="grid grid3">
+                    <article class="card reveal">
+                        <h4>I · The Loop</h4>
+                        <h3>A day that won't end</h3>
+                        <p>The same sunrise, the same streets, the same faces. Each loop is non-linear: go where you like, trust whom you like, and live with it until the bell tolls.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h4>II · The Bell</h4>
+                        <h3>Something precious, stolen</h3>
+                        <p>A bell has been stolen. Somebody took it, somebody is lying about it, and you have exactly one day to work out who. Then another.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h4>III · The Rogue</h4>
+                        <h3>A thief, framed</h3>
+                        <p>A rogue takes the blame for a crime they didn't commit. Clearing their name might be the only way to see tomorrow.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+<!--Combat-->
+        <section class="band section">
+            <div class="wrap split">
+                <div class="stack reveal">
+                    <p class="eyebrow">Combat</p>
+                    <h2>Classic turns. <span class="goldText">Modern rotations.</span></h2>
+                    <p class="dim">Battles take the turn-based soul of the classics and add the class rotations of modern MMORPGs: abilities that set each other up and reward planning a few moves ahead.</p>
+                    <ul class="featureList">
+                        <li><strong>No level-ups.</strong> You grow stronger by mastering your kit, not by grinding.</li>
+                        <li><strong>Feel smart.</strong> Good decisions are noticed and rewarded. That's our number one rule.</li>
+                        <li><strong>Crown and Blood inside.</strong> Built on our own <a href="crown-and-blood.html">tabletop ruleset</a>.</li>
+                        <li><strong>No filler.</strong> A tight, finishable adventure.</li>
+                    </ul>
+                </div>
+                <blockquote class="quote reveal" style="margin-top:2rem">
+                    “Make the player feel smart about their decisions.”
+                    <cite>Design pillar #1</cite>
+                </blockquote>
+            </div>
+        </section>
+
+<!--Built for the browser-->
+        <section class="section">
+            <div class="wrap grid grid2" style="align-items:center">
+                <div class="stack reveal">
+                    <p class="eyebrow">Under the hood</p>
+                    <h2>Built for the browser</h2>
+                    <p class="dim">The Meridian runs on our own three.js engine with low-poly scenes under a fixed, tilted camera, the classic JRPG view in crisp 3D. No installs, no launchers.</p>
+                    <p class="dim">Want a taste of what three.js can do? Our <a href="lair.html">Wizard's Lair</a> runs on the same tech.</p>
+                </div>
+                <div class="card reveal">
+                    <p class="eyebrow">Read more in the wiki</p>
+                    <ul class="featureList">
+                        <li><a href="wiki.html?p=meridian-design-pillars">Design pillars</a></li>
+                        <li><a href="wiki.html?p=meridian-combat">Combat and classes</a></li>
+                        <li><a href="wiki.html?p=meridian-the-loop">The Loop</a></li>
+                        <li><a href="wiki.html?p=meridian-dev-log">Development log</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+<!--CTA-->
+        <section class="band section">
+            <div class="sunburst"></div>
+            <div class="wrap center stack">
+                <p class="eyebrow">Always a demo</p>
+                <h2>Be there when the bell tolls</h2>
+                <p class="dim">There will be a playable demo, never a CGI trailer. Join the Discord to hear first and help test.</p>
+                <a class="btn btnGold" data-link="discordInvite" href="#" target="_blank" rel="noopener">Join the Discord</a>
+            </div>
+        </section>
+    </main>
+<!--Footer-->
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+</body>
+</html>

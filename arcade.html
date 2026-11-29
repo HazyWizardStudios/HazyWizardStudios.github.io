@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade · Hazy Wizard Studios</title>
+    <meta name="description" content="The Hazy Wizard Studios Arcade: quick browser games with leaderboards. Play Wisp Catcher now.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="Arcade · Hazy Wizard Studios">
+    <meta property="og:description" content="The Hazy Wizard Studios Arcade: quick browser games with leaderboards. Play Wisp Catcher now.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/arcade.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+</head>
+<body data-page="arcade">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+<!--Marquee sign-->
+        <section class="pageHero" style="position:relative;overflow:hidden">
+            <div class="sunburst"></div>
+            <div class="wrap center stack" style="position:relative">
+                <div class="arcadeSign">
+                    <p class="eyebrow" style="justify-content:center">Hazy Wizard Studios</p>
+                    <h1 class="goldText">Arcade</h1>
+                    <p class="mono" style="color:var(--color-gold-hi)">Opening soon · First cabinet now playing</p>
+                </div>
+                <p class="lede">Bite-sized games, global leaderboards and bragging rights. Sign in to post your scores.</p>
+            </div>
+        </section>
+
+<!--Cabinet: Wisp Catcher-->
+        <section class="section" style="padding-top:1rem">
+            <div class="wrap grid" style="gap:2.5rem">
+                <div class="cabinet">
+                    <div class="cabinetHead row" style="justify-content:space-between">
+                        <div><h4>Cabinet 01</h4><h2 style="font-size:clamp(1.6rem,5vw,2.4rem)">Wisp Catcher</h2></div>
+                        <div class="row mono"><span>Score <strong id="wispScore">0</strong></span><span>Time <strong id="wispTime">30</strong></span></div>
+                    </div>
+                    <div class="cabinetScreen">
+                        <canvas id="wispCanvas" width="800" height="500" aria-label="Wisp Catcher game area"></canvas>
+                        <div id="wispOverlay" class="cabinetOverlay">
+                            <h3>Catch the wisps!</h3>
+                            <p>Tap or click the glowing wisps before they fade. <span style="color:#F1DCA4">Gold</span> = +50 · <span style="color:#6FA7B2">Blue</span> = +10 · <span style="color:#D9715F">Red hexes</span> cost you 25. Quick catches build a combo.</p>
+                            <button class="btn btnGold" type="button" id="wispStart">Insert coin · Start</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid2" style="align-items:start">
+                    <div class="card">
+                        <div class="row" style="justify-content:space-between"><h3>Leaderboard</h3><span class="badge" id="boardMode"></span></div>
+                        <div class="tabs" id="boardTabs">
+                            <button type="button" class="isActive" data-game="wisp-catcher">Wisp Catcher</button>
+                            <button type="button" data-game="only-guns">Only Guns</button>
+                        </div>
+                        <div class="tableWrap"><table class="table"><thead><tr><th>#</th><th>Player</th><th class="num">Score</th></tr></thead><tbody id="boardRows"></tbody></table></div>
+                    </div>
+                    <div class="stack">
+                        <article class="card">
+                            <span class="badge badgeDev">Coming with the demo</span>
+                            <h3>Only Guns: Time Trials</h3>
+                            <p>Race the clock through the training course. The fastest recruits get Sgt. Impolite's grudging respect.</p>
+                        </article>
+                        <article class="card">
+                            <span class="badge badgeVault">Under construction</span>
+                            <h3>More cabinets</h3>
+                            <p>We're wiring up more machines. Got an idea for a quick game? Tell us on Discord.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+<!--Footer-->
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+    <script src="hazy-arcade.js"></script>
+</body>
+</html>

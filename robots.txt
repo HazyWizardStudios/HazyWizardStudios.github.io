@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pages/
+Disallow: /account.html
+Sitemap: https://hazywizardstudios.github.io/sitemap.xml

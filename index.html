@@ -2,67 +2,249 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hazy Wizard Studios: It's Magic!</title>
+    <meta name="description" content="Hazy Wizard Studios is a small game studio making The Meridian, Only Guns, Spooky Investigation and the Crown and Blood tabletop RPG. Fair prices, real demos, excellent music.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="Hazy Wizard Studios: It's Magic!">
+    <meta property="og:description" content="Hazy Wizard Studios is a small game studio making The Meridian, Only Guns, Spooky Investigation and the Crown and Blood tabletop RPG. Fair prices, real demos, excellent music.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="hazy.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <title>Hazy Wizard Studios</title>
 </head>
-<body id="bigBody">
+<body data-page="home">
 <!--Header-->
-    <header>
-        <div id="titleContainer">
-            <h1 id="titleText">Hazy Wizard Studios</h1>
-                <h4 id="subtitleText">It's Magic!</h4>
-        </div>
-<!--Navigation-->
-        <div id="navDiv">
-            <nav>
-                <ul>
-<!--Projects Dropdown-->
-                    <div class="notBurger" id="projectsDropDown">
-                        <button id="projectsButton" class="bigNav" onclick="javascript:changePage('Projects.html')">Projects</button>
-                        <div class="dropdownContent">                            
-                            <a id="crownButton" class="bigNav" href="javascript:changePage('CrownAndBlood.html')">Crown and Blood Ruleset</a>
-                            <a id="Button" class="bigNav" href="javascript:changePage('WaveGame.html')">Hordes of Vera</a>
-                            <a id="fullRpgButton" class="bigNav" href="javascript:changePage('FullRpg.html')">The Meridian</a>                            
-                            <a id="crownButton" class="bigNav" href="javascript:changePage('OnlyGuns.html')">Only Guns</a>
-                            <a id="crownButton" class="bigNav" href="javascript:changePage('Spooky.html')">Spooky Investigation</a>
-                        </div>
-                    </div>
-<!--Social Media Dropdown-->
-                    <div class="notBurger" id="mediaDropDown">
-                        <button id="mediaButton" class="bigNav" onclick="javascript:changePage('Media.html')">Media</button>
-                        <div class="dropdownContent">
-                            <a class="bigNav" href="javascript:changePage('Discord.html')">Discord</a>
-                            <a class="bigNav" href="javascript:changePage('Youtube.html')">Youtube</a>
-                            <a class="bigNav" href="javascript:changePage('Instagram.html')">Instagram</a>
-                        </div>
-                    </div>
-<!--News and Hamburger Button-->
-                    <li class="notBurger"><a id="newsButton" class="bigNav" href="javascript:changePage('News.html')">News</a></li>
-                    <li id="hamburger-button" onclick="javascript:toggleMenu()"><span class="material-icons">menu</menu></span></li>                    
-                </ul>
-                <div id="hamburgerMenu">
-                    <a id="projectsButtonBurger" class="bigNav" onclick="javascript:changePage('Projects.html')">Projects</a>
-                    <a id="mediaButtonBurger" class="bigNav" onclick="javascript:changePage('Media.html')">Media</a>
-                    <a id="newsButtonBurger" class="bigNav" href="javascript:changePage('News.html')">News</a>
-                </div>
-            </nav>
-        </div>
-    </header>
+    <header id="siteHeader"></header>
 <!--Main-->
-    <main id="bodyMain">
+    <main id="main">
+<!--Hero-->
+        <section class="hero">
+            <div class="sunburst"></div>
+            <div class="wrap">
+                <div class="heroCopy">
+                    <p class="eyebrow">Hazy Wizard Studios presents</p>
+                    <h1 class="goldText">The Meridian</h1>
+                    <p class="lede">One day, repeating. A stolen bell, a framed rogue, and only you remember the last time the sun crossed the meridian. Our flagship RPG, built with the heart of Final Fantasy VI.</p>
+                    <div class="row" style="margin-top:.6rem">
+                        <a class="btn btnGold" href="meridian.html">Discover The Meridian</a>
+                        <a class="btn" href="wiki.html?p=meridian">Read the wiki</a>
+                    </div>
+                    <dl class="heroMeta mono dim">
+                        <div><dt class="srOnly">Genre</dt><dd>JRPG</dd></div>
+                        <div><dt class="srOnly">Engine</dt><dd>three.js · plays in the browser</dd></div>
+                        <div><dt class="srOnly">Status</dt><dd><span class="badge badgeDev">In development</span></dd></div>
+                    </dl>
+                </div>
+                <div class="heroArt reveal"><svg viewBox="0 0 400 500" role="img" aria-label="The Meridian emblem: a sun rising through an art deco arch, ringed by a clock face">
+    <defs>
+        <linearGradient id="emGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E8BE"/><stop offset=".5" stop-color="#CEAB67"/><stop offset="1" stop-color="#8A6E3C"/></linearGradient>
+        <linearGradient id="emSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0D12"/><stop offset=".55" stop-color="#16283A"/><stop offset="1" stop-color="#28606C"/></linearGradient>
+        <radialGradient id="emSun" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".45" stop-color="#E9C77E"/><stop offset="1" stop-color="#9A7A42"/></radialGradient>
+        <clipPath id="emArch"><path d="M60 480 V210 A140 140 0 0 1 340 210 V480 Z"/></clipPath>
+    </defs>
+    <!-- outer stepped arches -->
+    <path d="M24 496 V200 A176 176 0 0 1 376 200 V496" fill="none" stroke="url(#emGold)" stroke-width="1.2" opacity=".45"/>
+    <path d="M42 496 V205 A158 158 0 0 1 358 205 V496" fill="none" stroke="url(#emGold)" stroke-width="1.5" opacity=".7"/>
+    <path d="M24 300 H42 M24 380 H42 M358 300 H376 M358 380 H376" stroke="#8A6E3C" stroke-width="1.5"/>
+    <!-- window -->
+    <g clip-path="url(#emArch)">
+        <rect x="40" y="60" width="320" height="440" fill="url(#emSky)"/>
+        <g fill="#F6E2CA">
+            <circle cx="110" cy="150" r="1.4"/><circle cx="290" cy="130" r="1.2"/><circle cx="250" cy="190" r="1"/><circle cx="140" cy="215" r="1"/>
+            <circle cx="320" cy="230" r="1.4"/><circle cx="85" cy="250" r="1"/><circle cx="200" cy="105" r="1"/><circle cx="170" cy="160" r=".8"/>
+        </g>
+        <!-- sun rays -->
+        <g stroke="#CEAB67" stroke-width="1" opacity=".55" class="spinRev">
+            <line x1="200" y1="340" x2="200" y2="60"/><line x1="200" y1="340" x2="340" y2="98"/><line x1="200" y1="340" x2="60" y2="98"/>
+            <line x1="200" y1="340" x2="380" y2="200"/><line x1="200" y1="340" x2="20" y2="200"/><line x1="200" y1="340" x2="270" y2="70"/>
+            <line x1="200" y1="340" x2="130" y2="70"/><line x1="200" y1="340" x2="395" y2="290"/><line x1="200" y1="340" x2="5" y2="290"/>
+            <line x1="200" y1="340" x2="200" y2="620"/><line x1="200" y1="340" x2="60" y2="582"/><line x1="200" y1="340" x2="340" y2="582"/>
+        </g>
+        <circle cx="200" cy="340" r="78" fill="url(#emSun)"/>
+        <circle cx="200" cy="340" r="92" fill="none" stroke="#F1DCA4" stroke-width=".8" opacity=".6"/>
+        <!-- ziggurat mountains -->
+        <path d="M40 500 V392 H78 V376 H104 V360 H128 V376 H150 V396 H176 V412 H224 V396 H250 V372 H270 V352 H296 V372 H322 V388 H360 V500 Z" fill="#0E121A"/>
+        <path d="M40 392 H78 V376 H104 V360 H128 V376 H150 V396 H176 V412 H224 V396 H250 V372 H270 V352 H296 V372 H322 V388 H360" fill="none" stroke="url(#emGold)" stroke-width="1.4"/>
+        <!-- bell tower -->
+        <path d="M188 412 V330 L200 312 L212 330 V412 Z" fill="#0E121A" stroke="url(#emGold)" stroke-width="1.2"/>
+        <path d="M194 346 Q194 338 200 336 Q206 338 206 346 L208 352 H192 Z" fill="none" stroke="#CEAB67" stroke-width="1"/>
+        <path d="M40 440 H360 M40 460 H360" stroke="#8A6E3C" stroke-width=".8" opacity=".6"/>
+    </g>
+    <!-- the meridian line -->
+    <line x1="200" y1="128" x2="200" y2="496" stroke="#CEAB67" stroke-width=".8" stroke-dasharray="2 6" opacity=".7"/>
+    <!-- clock ring (time loop) -->
+    <g transform="translate(200 340)">
+        <circle r="128" fill="none" stroke="url(#emGold)" stroke-width="1.6"/>
+        <circle r="136" fill="none" stroke="#CEAB67" stroke-width="1" stroke-dasharray="1 9" class="spinRev"/>
+        <g stroke="#F1DCA4" stroke-width="2">
+            <line y1="-128" y2="-114"/><line y1="128" y2="114"/><line x1="-128" x2="-114"/><line x1="128" x2="114"/>
+        </g>
+        <g stroke="#CEAB67" stroke-width="1.2">
+            <line y1="-128" y2="-120" transform="rotate(30)"/><line y1="-128" y2="-120" transform="rotate(60)"/><line y1="-128" y2="-120" transform="rotate(120)"/>
+            <line y1="-128" y2="-120" transform="rotate(150)"/><line y1="-128" y2="-120" transform="rotate(210)"/><line y1="-128" y2="-120" transform="rotate(240)"/>
+            <line y1="-128" y2="-120" transform="rotate(300)"/><line y1="-128" y2="-120" transform="rotate(330)"/>
+        </g>
+        <g class="spinSlow">
+            <line y1="8" y2="-108" stroke="#F6E8BE" stroke-width="2"/>
+            <path d="M0 -122 L5 -110 L0 -104 L-5 -110 Z" fill="#F6E8BE"/>
+            <circle r="5" fill="#0B0D12" stroke="#F6E8BE" stroke-width="2"/>
+        </g>
+    </g>
+    <!-- hanging bell at the crown of the arch -->
+    <line x1="200" y1="70" x2="200" y2="88" stroke="#CEAB67" stroke-width="1.2"/>
+    <path d="M188 110 Q188 92 200 88 Q212 92 212 110 L216 118 H184 Z" fill="url(#emGold)"/>
+    <circle cx="200" cy="122" r="3" fill="#CEAB67"/>
+    <!-- plinth -->
+    <rect x="12" y="490" width="376" height="10" fill="url(#emGold)"/>
+</svg>
+</div>
+            </div>
+        </section>
+
+<!--Pillars ticker-->
+        <div class="marquee" aria-label="Studio pillars">
+            <div class="marqueeTrack">
+                <span>No microtransactions</span><span>Always a demo</span><span>Excellent music</span><span>Rule of Cool</span>
+                <span>Simple but deep</span><span>Choices that matter</span><span>No filler</span><span>Fair prices</span>
+            </div>
+        </div>
+
+<!--Games-->
+        <section class="section">
+            <div class="wrap">
+                <div class="sectionHead">
+                    <p class="eyebrow">The workshop</p>
+                    <h2>What we're conjuring</h2>
+                    <p>One flagship RPG, a fast and furious shooter, a spooky mystery and the tabletop system that ties our worlds together.</p>
+                </div>
+                <div class="grid bento">
+                    <a class="card cardFeature span4 reveal" href="meridian.html">
+                        <div class="cardMedia" style="aspect-ratio:21/9;background:radial-gradient(circle at 50% 120%,#28606C,#0B0D12 70%)">
+                            <img src="img/meridian-banner.svg" alt="" loading="lazy">
+                        </div>
+                        <span class="badge badgeDev">Flagship · In development</span>
+                        <h3>The Meridian</h3>
+                        <p>A story-driven JRPG about a day that keeps repeating. Turn-based battles with MMO-style class rotations, and no level grinding, ever.</p>
+                        <div class="cardFoot"><span>JRPG · three.js</span><span>Explore →</span></div>
+                    </a>
+                    <a class="card span2 reveal" href="only-guns.html">
+                        <div class="cardMedia"><img src="img/only-guns-1.jpg" alt="Concept render of the Only Guns training course" loading="lazy"></div>
+                        <span class="badge badgeDev">Internal demo</span>
+                        <h3>Only Guns</h3>
+                        <p>A pistol, a sniper and a drill sergeant with no manners. Prove you're as good as you think.</p>
+                        <div class="cardFoot"><span>Action</span><span>→</span></div>
+                    </a>
+                    <a class="card span3 reveal" href="spooky-investigation.html">
+                        <div class="cardMedia"><img src="img/spooky-1.png" alt="Pixel art concept of Spooky Investigation" loading="lazy" style="image-rendering:pixelated"></div>
+                        <span class="badge badgeLive">Demo available</span>
+                        <h3>Spooky Investigation</h3>
+                        <p>Gillian is searching for her missing brother. An old-school 2D JRPG with a sci-fi chill.</p>
+                        <div class="cardFoot"><span>2D JRPG</span><span>→</span></div>
+                    </a>
+                    <a class="card span3 reveal" href="crown-and-blood.html">
+                        <div class="cardMedia" style="background:#0E121A"><img src="img/crown-and-blood.svg" alt="" loading="lazy"></div>
+                        <span class="badge">Tabletop RPG</span>
+                        <h3>Crown and Blood</h3>
+                        <p>Our own tabletop rules, with stamina, momentum and interrupts. Read the rules and roll a character in the builder.</p>
+                        <div class="cardFoot"><span>Rules + builder</span><span>→</span></div>
+                    </a>
+                    <a class="card span2 reveal" href="games.html#hordes">
+                        <span class="badge badgeVault">Prototype</span>
+                        <h3>Hordes of Vera</h3>
+                        <p>Directional melee against waves of enemies, with eight classes and arena PvP.</p>
+                        <div class="cardFoot"><span>Action RPG</span><span>→</span></div>
+                    </a>
+                    <a class="card span2 reveal" href="arcade.html">
+                        <span class="badge">Opening soon</span>
+                        <h3>The Arcade</h3>
+                        <p>Quick browser games with leaderboards. The first cabinet is already plugged in.</p>
+                        <div class="cardFoot"><span>Leaderboards</span><span>→</span></div>
+                    </a>
+                    <a class="card span2 reveal" href="lair.html">
+                        <span class="badge badgeLive">Live 3D demo</span>
+                        <h3>The Wizard's Lair</h3>
+                        <p>Step inside our observatory. Drag to look around and touch whatever glows.</p>
+                        <div class="cardFoot"><span>three.js</span><span>Enter →</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+<!--Lair teaser-->
+        <section class="band section">
+            <div class="sunburst"></div>
+            <div class="wrap split">
+                <div class="stack reveal">
+                    <p class="eyebrow">Interactive · three.js</p>
+                    <h2>Step into the <span class="goldText">Wizard's Lair</span></h2>
+                    <p class="dim">An art deco observatory floating in the night. Look around, wake the orb, light the cauldron. Every glowing object leads somewhere.</p>
+                    <a class="btn btnGold" href="lair.html">Enter the Lair</a>
+                </div>
+                <a href="lair.html" class="reveal" style="display:block;margin-top:2rem;border:1px solid rgba(206,171,103,.45);padding:6px">
+                    <img src="img/lair-preview.jpg" loading="eager" alt="The Wizard's Lair: a gold and teal art deco observatory with a glowing orb" style="width:100%;aspect-ratio:16/10;object-fit:cover">
+                </a>
+            </div>
+        </section>
+
+<!--Latest news (pulled from news.html)-->
+        <section class="section">
+            <div class="wrap split splitWide" style="align-items:start">
+                <div>
+                    <div class="sectionHead">
+                        <p class="eyebrow">Dispatches</p>
+                        <h2>Latest news</h2>
+                    </div>
+                    <div id="latestNews" class="newsList"><p class="dim">Loading the latest dispatches…</p></div>
+                    <a class="btn" href="news.html" style="margin-top:1.5rem">All news</a>
+                </div>
+                <aside class="card reveal" style="margin-top:2rem">
+                    <p class="eyebrow">The Wizard's Code</p>
+                    <ol class="pillars" style="grid-template-columns:1fr">
+                        <li><h3>No microtransactions. No DLC.</h3><p>Real expansions, the old-school way.</p></li>
+                        <li><h3>Always a demo</h3><p>Play it before you pay for it. Never a misleading CGI trailer.</p></li>
+                        <li><h3>Excellent music</h3><p>We go all out. Every time.</p></li>
+                    </ol>
+                    <a class="btn btnSmall" href="about.html">All 18 pillars</a>
+                </aside>
+            </div>
+        </section>
+
+<!--Community-->
+        <section class="band section">
+            <div class="sunburst"></div>
+            <div class="wrap center stack">
+                <p class="eyebrow">Join the coven</p>
+                <h2>Playtest with us on Discord</h2>
+                <p class="dim">Demos land on Discord first. Come chat, break our builds and tell us what you think.</p>
+                <div class="row" style="justify-content:center">
+                    <a class="btn btnGold" data-link="discordInvite" href="#" target="_blank" rel="noopener">Join the Discord</a>
+                    <a class="btn" href="community.html">All channels</a>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            /* pull the 3 newest posts straight from news.html */
+            document.addEventListener('DOMContentLoaded', function(){
+                $.get('news.html').done(function(html){
+                    var items = $('<div>').append($.parseHTML(html)).find('.newsItem').slice(0, 3); // parseHTML drops <script> tags
+                    $('#latestNews').empty().append(items);
+                }).fail(function(){
+                    $('#latestNews').html('<p class="dim">See the <a href="news.html">news page</a>.</p>');
+                });
+            });
+        </script>
     </main>
 <!--Footer-->
-    <footer>
-        <div id="footerContainer">
-            <p>Hazywizardstudios@gmail.com</p>
-            <p>Hazy Wizard Studios 2024. All rights reserved.</p>
-            <p>Web Design by Skippy_zk</p>
-        </div>       
-    </footer>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="hazy.js"></script>    
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
 </body>
 </html>

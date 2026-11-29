@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account · Hazy Wizard Studios</title>
+    <meta name="description" content="Your Hazy Wizard Studios account.">
+    <meta name="theme-color" content="#0B0D12">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hazy Wizard Studios">
+    <meta property="og:title" content="Account · Hazy Wizard Studios">
+    <meta property="og:description" content="Your Hazy Wizard Studios account.">
+    <meta property="og:image" content="https://hazywizardstudios.github.io/img/og-image.jpg">
+    <meta property="og:url" content="https://hazywizardstudios.github.io/account.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="stylesheet" href="hazy.css">
+    <meta name="robots" content="noindex">
+</head>
+<body data-page="account">
+<!--Header-->
+    <header id="siteHeader"></header>
+<!--Main-->
+    <main id="main">
+        <section class="pageHero" style="position:relative;overflow:hidden">
+            <div class="sunburst"></div>
+            <div class="wrap stack" style="position:relative">
+                <p class="eyebrow">Members' quarters</p>
+                <h1 class="goldText">Your Account</h1>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:0">
+            <div class="wrap stack">
+<!--Signed out-->
+                <div id="signedOut" class="card center" hidden>
+                    <h3>You're not signed in</h3>
+                    <p>Sign in with Google (or Steam, coming soon) to post arcade scores. Officers can edit the wiki.</p>
+                    <button class="btn btnGold" type="button" data-open-login>Sign in</button>
+                </div>
+
+<!--Profile-->
+                <div id="profile" class="card" hidden>
+                    <div class="row" style="justify-content:space-between">
+                        <div class="row"><span id="profileAvatar"></span><div><h3 id="profileName"></h3><span id="profileRole" class="badge"></span></div></div>
+                        <button class="btn btnSmall btnDanger" type="button" id="profileSignOut">Sign out</button>
+                    </div>
+                    <form id="renameForm" class="row" style="margin-top:1rem;align-items:end">
+                        <div class="field" style="flex:1;min-width:200px"><label for="renameInput">Display name (shown on leaderboards and wiki edits)</label><input id="renameInput" maxlength="40" required></div>
+                        <button class="btn" type="submit">Save name</button>
+                    </form>
+                    <p class="mono dim" id="profileRights"></p>
+                </div>
+
+<!--Admin: roles-->
+                <div id="adminPanel" class="card" hidden>
+                    <p class="eyebrow">Admin</p>
+                    <h3>Members and roles</h3>
+                    <p><strong>Member</strong>: can sign in and post scores. <strong>Officer</strong>: can also create and edit wiki pages. <strong>Admin</strong>: can also delete pages and change roles.</p>
+                    <label class="srOnly" for="userFilter">Filter members</label>
+                    <input id="userFilter" class="input" type="search" placeholder="Filter by name…" style="margin-top:.6rem">
+                    <div class="tableWrap" style="margin-top:1rem">
+                        <table class="table">
+                            <thead><tr><th>Name</th><th>Login</th><th>Joined</th><th>Role</th></tr></thead>
+                            <tbody id="userRows"><tr><td colspan="4" class="dim">Loading…</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function(){
+                var users = [];
+
+                function renderUsers(){
+                    var term = $('#userFilter').val().toLowerCase();
+                    var rows = users.filter(function(u){ return (u.name || '').toLowerCase().indexOf(term) !== -1; }).map(function(u){
+                        var self = HWS.auth.user && u.uid === HWS.auth.user.uid;
+                        var options = ['member','officer','admin'].map(function(r){
+                            return '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + HWS.ROLE_LABEL[r] + '</option>';
+                        }).join('');
+                        return '<tr><td>' + HWS.escape(u.name) + (self ? ' <span class="dim">(you)</span>' : '') + '<br><span class="mono dim" style="font-size:.7rem">' + HWS.escape(u.uid) + '</span></td>'
+                            + '<td>' + HWS.escape((u.provider || '').replace('.com','')) + '</td>'
+                            + '<td class="mono">' + (u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '-') + '</td>'
+                            + '<td><select class="input" data-uid="' + HWS.escape(u.uid) + '"' + (self ? ' disabled title="Ask another admin to change your role"' : '') + '>' + options + '</select></td></tr>';
+                    });
+                    $('#userRows').html(rows.join('') || '<tr><td colspan="4" class="dim">No members yet.</td></tr>');
+                }
+
+                $('#userFilter').on('input', renderUsers);
+                $(document).on('change', '#userRows select', function(){
+                    var $s = $(this), uid = $s.data('uid'), role = $s.val();
+                    HWS.data.users.setRole(uid, role).then(function(){
+                        users.forEach(function(u){ if (u.uid === uid) { u.role = role; } });
+                        HWS.toast('Role updated to ' + HWS.ROLE_LABEL[role]);
+                    }).catch(function(err){ HWS.toast(err.message); renderUsers(); });
+                });
+                $('#profileSignOut').on('click', function(){ HWS.auth.signOut(); });
+                $('#renameForm').on('submit', function(e){
+                    e.preventDefault();
+                    HWS.data.users.rename($('#renameInput').val()).then(function(){ HWS.toast('Name saved'); }).catch(function(err){ HWS.toast(err.message); });
+                });
+
+                HWS.auth.onChange(function(user){
+                    $('#signedOut').prop('hidden', !!user);
+                    $('#profile').prop('hidden', !user);
+                    $('#adminPanel').prop('hidden', !HWS.auth.canManageRoles());
+                    if (!user) { return; }
+                    $('#profileAvatar').html(user.photo ? '<img src="' + HWS.escape(user.photo) + '" alt="" referrerpolicy="no-referrer" style="width:56px;height:56px;border-radius:50%;border:1px solid var(--color-gold)">' : '');
+                    $('#profileName').text(user.name);
+                    $('#profileRole').text(HWS.ROLE_LABEL[user.role]).toggleClass('badgeLive', user.role !== 'member');
+                    $('#renameInput').val(user.name);
+                    $('#profileRights').text(user.role === 'member' ? 'You can post arcade scores. Ask an admin if you need wiki access.' : (user.role === 'officer' ? 'You can create and edit wiki pages.' : 'You can edit and delete wiki pages and manage roles.'));
+                    if (HWS.auth.canManageRoles()) {
+                        HWS.data.users.list().then(function(list){ users = list; renderUsers(); }).catch(function(err){ $('#userRows').html('<tr><td colspan="4">' + HWS.escape(err.message) + '</td></tr>'); });
+                    }
+                });
+            });
+        </script>
+    </main>
+<!--Footer-->
+    <footer id="siteFooter"></footer>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+</body>
+</html>
