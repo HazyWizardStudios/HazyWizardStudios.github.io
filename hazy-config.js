@@ -10,8 +10,9 @@ window.HWS_CONFIG = {
     youtube: 'https://www.youtube.com/@hazywizardstudios',
     instagram: 'https://www.instagram.com/hazywizardstudios/',
     itch: {
-        studio: 'https://hazywizardstudios.itch.io',
-        spooky: 'https://hazywizardstudios.itch.io/spooky-investigation'
+        studio: 'https://hazy-wizard-studios.itch.io',
+        spooky: 'https://hazy-wizard-studios.itch.io/spooky-investigation',
+        onlyGuns: 'https://hazy-wizard-studios.itch.io/only-guns'
     },
 
     /* Firebase (login + wiki + leaderboards).
