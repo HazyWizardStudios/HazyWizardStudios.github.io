@@ -373,6 +373,50 @@
         return Promise.resolve();
     };
 
+    /* ---- news posts (admins only) ---- */
+    data.news = {};
+    function cleanPost(post){
+        return {
+            title: String(post.title || '').trim().slice(0,140),
+            date: String(post.date || '').slice(0,10),
+            link: String(post.link || '').trim().slice(0,300),
+            body: String(post.body || '').slice(0,20000),
+            updatedBy: auth.user.uid,
+            updatedByName: auth.user.name
+        };
+    }
+    data.news.list = function(){
+        if (auth.mode === 'live') {
+            return fb.db.collection('news').orderBy('date','desc').limit(50).get().then(function(snap){
+                return snap.docs.map(function(d){ var p = d.data(); p.id = d.id; p.updatedAt = toMillis(p.updatedAt); return p; });
+            });
+        }
+        var posts = store('hwsDemoNews') || [];
+        return Promise.resolve(posts.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; }));
+    };
+    data.news.save = function(post){
+        var blocked = needRole('admin'); if (blocked) { return blocked; }
+        var record = cleanPost(post);
+        if (!record.title || !/^\d{4}-\d{2}-\d{2}$/.test(record.date)) { return Promise.reject(new Error('A post needs a title and a date')); }
+        if (auth.mode === 'live') {
+            record.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+            var col = fb.db.collection('news');
+            return (post.id ? col.doc(post.id).set(record).then(function(){ return post.id; }) : col.add(record).then(function(ref){ return ref.id; }));
+        }
+        var posts = store('hwsDemoNews') || [];
+        record.updatedAt = Date.now();
+        record.id = post.id || 'demo-' + Date.now();
+        posts = posts.filter(function(p){ return p.id !== record.id; }); posts.push(record);
+        store('hwsDemoNews', posts);
+        return Promise.resolve(record.id);
+    };
+    data.news.remove = function(id){
+        var blocked = needRole('admin'); if (blocked) { return blocked; }
+        if (auth.mode === 'live') { return fb.db.collection('news').doc(id).delete(); }
+        store('hwsDemoNews', (store('hwsDemoNews') || []).filter(function(p){ return p.id !== id; }));
+        return Promise.resolve();
+    };
+
     /* =================
     Wire up
     ================= */

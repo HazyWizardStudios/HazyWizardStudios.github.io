@@ -33,11 +33,33 @@
         </section>
 
 <!--News list
-    To add a post: copy one <article class="newsItem"> block to the TOP of the list.
-    The home page automatically shows the newest three. -->
+    Admins can post right from this page (sign in → "Write a post").
+    You can still add a post by hand: copy one <article class="newsItem"> block to the TOP of the list.
+    The home page automatically shows the newest three of both kinds. -->
         <section class="section" style="padding-top:1rem">
             <div class="wrap split splitWide" style="align-items:start">
-                <div class="newsList">
+                <div>
+<!--Admin: write a post (only admins see this) -->
+                    <div id="newsAdmin" hidden>
+                        <button id="newPostButton" class="btn btnGold" type="button">+ Write a post</button>
+                        <form id="newsEditor" class="card" hidden style="margin-bottom:2rem">
+                            <p class="eyebrow">Admin</p>
+                            <h3 id="postEditorTitle">Write a post</h3>
+                            <div class="field"><label for="postTitle">Title</label><input id="postTitle" required maxlength="140"></div>
+                            <div class="grid grid2" style="gap:1rem">
+                                <div class="field"><label for="postDate">Date</label><input id="postDate" type="date" required></div>
+                                <div class="field"><label for="postLink">Title links to (optional)</label><input id="postLink" maxlength="300" placeholder="only-guns.html or https://…"></div>
+                            </div>
+                            <div class="field"><label for="postBody">Post (Markdown: **bold**, *italic*, [link](meridian.html), - lists)</label><textarea id="postBody" style="min-height:180px" maxlength="20000"></textarea></div>
+                            <div class="field"><label>Preview</label><div id="postPreview" class="editorPreview prose newsBody"></div></div>
+                            <p class="notice" id="newsDemoNote" hidden>Demo mode: posts are saved in this browser only.</p>
+                            <div class="row">
+                                <button id="postSubmit" class="btn btnGold" type="submit">Publish post</button>
+                                <button id="postCancel" class="btn" type="button">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                <div class="newsList" id="newsList">
                     <article class="newsItem">
                         <time datetime="2026-11-29">November 29, 2026</time>
                         <h3><a href="index.html">A new home, fit for a wizard</a></h3>
@@ -54,6 +76,7 @@
                         <p>The player rules got a big update, and the character builder now calculates all fifteen secondary stats.</p>
                     </article>
                 </div>
+                </div>
                 <aside class="card reveal" style="margin-top:2rem">
                     <p class="eyebrow">Never miss a demo</p>
                     <h3>Demos land on Discord first</h3>
@@ -69,5 +92,8 @@
     <script src="hazy-config.js"></script>
     <script src="hazy.js"></script>
     <script src="hazy-auth.js"></script>
+    <script src="vendor/marked.min.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="hazy-news.js"></script>
 </body>
 </html>

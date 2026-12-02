@@ -561,3 +561,11 @@ body.lairPage{overflow:hidden;overscroll-behavior:none}
 .wikiPagesBox[open] summary::after{content:'−'}
 .wikiPagesBox[open]>*+*{margin-top:var(--space-3)}
 @media (min-width:960px){.wikiPagesBox summary{display:none}}
+
+/* news posts written from the website */
+.newsBody{color:var(--color-text-dim)}
+.newsBody p+p{margin-top:.6rem}
+.newsBody ul{padding-left:1.2rem}
+.newsTools{margin-top:.6rem}
+#newsAdmin{margin-bottom:var(--space-5)}
+#newsEditor{gap:var(--space-4)}
