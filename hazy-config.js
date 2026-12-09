@@ -12,8 +12,13 @@ window.HWS_CONFIG = {
     itch: {
         studio: 'https://hazy-wizard-studios.itch.io',
         spooky: 'https://hazy-wizard-studios.itch.io/spooky-investigation',
-        onlyGuns: 'https://hazy-wizard-studios.itch.io/only-guns'
+        onlyGuns: 'https://hazy-wizard-studios.itch.io/only-guns',
+        /* No Angels: fill these in once the itch pages are public.
+           Empty = the button shows as "coming soon". */
+        noAngels: '',            /* e.g. https://hazy-wizard-studios.itch.io/no-angels-criminal-trespass */
+        noAngelsSoundtrack: ''   /* the soundtrack download page on itch */
     },
+    kofi: '',                    /* Ko-fi page, e.g. https://ko-fi.com/... */
 
     /* Firebase (login + wiki + leaderboards).
        Leave apiKey empty to run the site in DEMO MODE:
