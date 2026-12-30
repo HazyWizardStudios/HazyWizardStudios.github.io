@@ -360,7 +360,7 @@ Tables (leaderboards, admin)
 .table tr:nth-child(1) td:first-child{color:var(--color-gold-hi)}
 .tableWrap{overflow-x:auto}
 
-.tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid rgba(206,171,103,.3)}
+.tabs{display:flex;flex-wrap:wrap;gap:0 .2rem;border-bottom:1px solid rgba(206,171,103,.3)}
 .tabs button,.tabs a{flex:none;padding:.8rem 1rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-dim);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs .isActive{color:var(--color-gold-hi);border-bottom-color:var(--color-gold)}
 
