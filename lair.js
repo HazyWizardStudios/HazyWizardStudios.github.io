@@ -333,7 +333,7 @@ const flames = new THREE.Points(flameGeo, new THREE.PointsMaterial({ map: softDo
 scene.add(flames);
 
 /* =================
-Central pedestal, crystal orb + armillary rings  (→ The Meridian)
+Central pedestal, crystal orb + armillary rings  (→ Meridian: Proving Grounds)
 ================= */
 const pedestal = new THREE.Group(); pedestal.position.z = PED_Z; scene.add(pedestal);
 const marble = new THREE.MeshStandardMaterial({ color: 0x0f131b, roughness: 0.2, metalness: 0.4 });
@@ -630,8 +630,8 @@ composer.addPass(new OutputPass());
 Hotspots
 ================= */
 const HOTSPOTS = [
-    { id: 'orb', object: pedestal, anchor: new THREE.Vector3(0, 2.5, PED_Z), eyebrow: 'The crystal orb', title: 'The Meridian', text: 'Inside the orb, the same day plays out again and again. Our flagship RPG: a stolen bell, a framed rogue, a time loop.', href: 'meridian.html', cta: 'Discover The Meridian' },
-    { id: 'library', object: library, anchor: wallPlacement(1, 1.0), eyebrow: 'The Grand Library', title: 'The Wiki', text: 'Every rule of Crown and Blood and every secret of The Meridian, written down by our officers.', href: 'wiki.html', cta: 'Open the wiki' },
+    { id: 'orb', object: pedestal, anchor: new THREE.Vector3(0, 2.5, PED_Z), eyebrow: 'The crystal orb', title: 'Meridian: Proving Grounds', text: 'Inside the orb, a bright arena and a wave of monsters. Fight, level up, gear up. Every wave makes you stronger.', href: 'proving-grounds.html', cta: 'Discover Proving Grounds' },
+    { id: 'library', object: library, anchor: wallPlacement(1, 1.0), eyebrow: 'The Grand Library', title: 'The Wiki', text: 'Every rule of Crown and Blood and the first pages on Meridian, written down by our officers.', href: 'wiki.html', cta: 'Open the wiki' },
     { id: 'arcade', object: arcade, anchor: wallPlacement(2, 0.75), y: 2.5, eyebrow: 'Cabinet 01', title: 'The Arcade', text: 'Quick games, global leaderboards. Wisp Catcher is plugged in and waiting for your coin.', href: 'arcade.html', cta: 'Play in the Arcade' },
     { id: 'portrait', object: portrait, anchor: wallPlacement(3, 0.3), y: 3.9, eyebrow: 'A portrait that watches', title: 'Spooky Investigation', text: 'Gillian is searching for her missing brother. The Chapter 1 demo is out now.', href: 'spooky-investigation.html', cta: 'See the game' },
     { id: 'door', object: door, anchor: wallPlacement(4, 0.3), y: 4.5, eyebrow: 'The studio door', title: "The Wizard's Code", text: 'The eighteen pillars every Hazy Wizard game is built on, and the wizards behind them.', href: 'about.html', cta: 'About the studio' },

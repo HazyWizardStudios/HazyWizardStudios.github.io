@@ -8,7 +8,7 @@
 
 $(function(){
     var wiki = { pages:[], cat:'crown-and-blood', slug:null, editingSlug:null, dirty:false };
-    var CAT_LABEL = { 'crown-and-blood':'Crown and Blood', 'meridian':'The Meridian' };
+    var CAT_LABEL = { 'crown-and-blood':'Crown and Blood', 'meridian':'Meridian' };
 
     function render(md){
         return DOMPurify.sanitize(marked.parse(md || '', { gfm:true }));

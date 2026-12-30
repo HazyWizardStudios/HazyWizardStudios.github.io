@@ -57,38 +57,10 @@ window.HWS_WIKI_SEED = [
   "body": "# Feats, Skills and Spells\n\nHow characters grow their toolkit.\n\n## Feats\n\nFeats are passive abilities acquired by spending Ability Points. A feat applies when the prerequisites for the feat are met (e.g., specific weapon equipped, specific stance, etc.). Some feats have multiple levels, increasing in effectiveness with each level acquired. Feats with the \"Guard\" type keyword apply passively when you use the Guard action.\n\n## Skills\n\nSkills are active abilities acquired by spending Ability Points in specific skill trees. Skills require Mana and may have a casting time, range, and other conditions. Some skills can be cast during an opponent's turn (Interrupt skills). The effects of skills vary widely, including healing, buffs, debuffs, damage, crowd control, and more.\n\n## Spells\n\nSpells are similar to skills but often require more Mana and have more significant effects. Spells can have different casting times, from instant to multi-turn, and may include effects like elemental damage, healing, summoning, or altering the environment. Spells can also be interrupted and are subject to the same casting rules as skills."
  },
  {
-  "slug": "meridian",
-  "title": "The Meridian: Overview",
+  "slug": "meridian-proving-grounds",
+  "title": "Meridian: Proving Grounds",
   "category": "meridian",
   "order": 1,
-  "body": "# The Meridian\n\n**The Meridian** is Hazy Wizard Studios' flagship single-player RPG, our biggest project and still being iterated on.\n\n| | |\n|---|---|\n| Genre | Story-driven JRPG |\n| Inspiration | Final Fantasy VI at its core |\n| Look | Low-poly 3D with a fixed, tilted camera |\n| Built with | three.js, JavaScript, jQuery, HTML and CSS: it runs in the browser |\n| Status | In development |\n\n## The pitch\n\nOne day. The same day, over and over. A bell has been stolen, a rogue has been framed for it, and only you remember what happened the last time the sun crossed the meridian.\n\nEach loop is non-linear and **any loop can end in failure**; that's part of the story, not a game over. What you learn carries forward.\n\n## Pages\n\n- [Design Pillars](wiki.html?p=meridian-design-pillars)\n- [Combat and Classes](wiki.html?p=meridian-combat)\n- [The Loop](wiki.html?p=meridian-the-loop)\n- [Development Log](wiki.html?p=meridian-dev-log)\n\n*This wiki is maintained by Hazy Wizard Studios officers. Details may change as development continues.*"
- },
- {
-  "slug": "meridian-design-pillars",
-  "title": "Design Pillars",
-  "category": "meridian",
-  "order": 2,
-  "body": "# The Meridian: Design Pillars\n\n1. **Make the player feel smart.** The top priority. Good decisions should be noticed and rewarded.\n2. **Classic at heart.** Final Fantasy VI is the core: its tone, its party, its sense of adventure.\n3. **Tight scope, no filler.** A complete, finishable adventure instead of an endless one.\n4. **Built on Crown and Blood.** Like all Hazy Wizard RPGs, the rules stay faithful to our [Crown and Blood](wiki.html?p=crown-and-blood) system.\n5. **Stylized, readable 3D.** Low-poly scenes under a fixed, tilted camera.\n6. **Excellent music.** We go all out."
- },
- {
-  "slug": "meridian-combat",
-  "title": "Combat and Classes",
-  "category": "meridian",
-  "order": 3,
-  "body": "# Combat and Classes\n\nCombat blends a classic turn-based JRPG with the **class rotations** of modern MMORPGs: each class has a flow of abilities that set each other up, and playing a rotation well is how you win.\n\n## No level-ups\n\nThere are **no level-ups** in The Meridian. Characters get stronger through gear, knowledge and mastering their kit, not through grinding.\n\n## Classes\n\n*Officers: add each class, its role and its core rotation here.*"
- },
- {
-  "slug": "meridian-the-loop",
-  "title": "The Loop",
-  "category": "meridian",
-  "order": 4,
-  "body": "# The Loop\n\n> The sun crosses the meridian, the bell tolls, and the day begins again.\n\nThe Meridian is built around a repeating day.\n\n- **Non-linear loops.** Within a loop you choose where to go and who to trust.\n- **Failure is part of it.** A loop can end badly. What you learned stays with you.\n- **A stolen bell and a framed rogue.** The mystery at the heart of the story.\n\n*Spoiler policy: keep story details on this page high-level until release.*"
- },
- {
-  "slug": "meridian-dev-log",
-  "title": "Development Log",
-  "category": "meridian",
-  "order": 5,
-  "body": "# Development Log\n\nNotable milestones, newest first.\n\n- **2026:** Moved development from RPG Maker MV to a custom **three.js** engine with low-poly 3D and a fixed, tilted camera.\n- **Earlier:** Prototyped in RPG Maker MV.\n\n*Officers: add an entry whenever something ships to the internal build.*"
+  "body": "# Meridian: Proving Grounds\n\n**Meridian: Proving Grounds** (M:PG) is a wave-based arena action game from Hazy Wizard Studios. Fight waves of monsters, level up and get better gear.\n\n> Prove yourself. Every wave makes you stronger.\n\n| | |\n|---|---|\n| Genre | Wave-based arena action |\n| Combat | Souls-like melee |\n| Engine | Unreal Engine 5 |\n| Status | In development |\n\n## The Meridian world\n\n**Meridian** is the world and the series. **Proving Grounds** is the first game in it, released before a full Meridian RPG. Its job is tight, polished melee combat, and the full RPG builds on it.\n\nThe look is bright and saturated, stylized-realistic fantasy: painterly skies, glowing magic and soft colorful lighting. Never gritty, never grimdark.\n\n## Combat\n\n- **Deliberate and stamina-based**, with enemy attacks you can read.\n- **Precise hits.** Hit detection traces the swing, so hits land where the blade actually is.\n- **Weapon-focused.** Each weapon has its own distinct moveset.\n- **Sword and shield first**, then heavy weapons. Guns are planned alongside melee.\n- **Block, parry, jump, plunge attack and mantle.**\n\n## Waves and progression\n\n- Waves of enemies that scale up.\n- Loot and upgrades between waves.\n- Levelling and gear progression. The full Meridian RPG goes further.\n\n## Co-op\n\nDrop-in online co-op with friends against the waves is **planned**.\n\n## Influences\n\nSouls-like action combat, weapon movesets in the spirit of Soul Calibur, and RPG progression and gear in the spirit of The Elder Scrolls.\n\n*This page is maintained by Hazy Wizard Studios officers. Everything here is planned and may change as development continues.*"
  }
 ];
