@@ -469,6 +469,16 @@ Media queries (mobile first)
   .pillars{grid-template-columns:1fr 1fr;column-gap:var(--space-7)}
 }
 
+@media (min-width:960px) and (max-width:1199px){
+  #siteHeader .wrap{gap:var(--space-2)}
+  .brand{flex-shrink:0}
+  #mainNav{gap:0}
+  #mainNav a{padding:.5rem .3rem;font-size:.64rem;letter-spacing:.06em;white-space:nowrap}
+  #mainNav a::after{left:.3rem;right:.3rem}
+  .headerActions{flex-shrink:0}
+  #accountButton{white-space:nowrap;padding:0 .3rem}
+}
+
 @media (min-width:1280px){
   .gallery3{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

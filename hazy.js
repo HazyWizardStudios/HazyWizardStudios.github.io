@@ -33,7 +33,7 @@ Navigation data
 ================= */
 HWS.nav = [
     { id:'games',    href:'games.html',          label:'Games',          note:'All projects' },
-    { id:'proving-grounds', href:'proving-grounds.html', label:'Proving Grounds', note:'Flagship game' },
+    { id:'spooky-investigation', href:'spooky-investigation.html', label:'Spooky Investigation', note:'Demo available now' },
     { id:'wiki',     href:'wiki.html',           label:'Wiki',           note:'Lore + rules' },
     { id:'arcade',   href:'arcade.html',         label:'Arcade',         note:'Leaderboards' },
     { id:'lair',     href:'lair.html',           label:'Wizard Lair',    note:'3D demo' },
@@ -106,9 +106,10 @@ HWS.renderFooter = function(){
                 </div>
                 <div class="footCols">
                     <div><h4>Games</h4><ul>
-                        <li><a href="proving-grounds.html">Meridian: Proving Grounds</a></li>
-                        <li><a href="only-guns.html">Only Guns</a></li>
                         <li><a href="spooky-investigation.html">Spooky Investigation</a></li>
+                        <li><a href="only-guns.html">Only Guns</a></li>
+                        <li><a href="no-angels.html">No Angels: Criminal Trespass</a></li>
+                        <li><a href="proving-grounds.html">Meridian: Proving Grounds</a></li>
                         <li><a href="games.html">All projects</a></li>
                     </ul></div>
                     <div><h4>Explore</h4><ul>
