@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <base href="../">
+    <title>Tower study · Wizard's Lair demos</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0B0D12">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="hazy.css">
+    <link rel="stylesheet" href="lair-demos/demo.css">
+    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body data-page="lair" class="lairPage demoPage">
+    <header id="siteHeader"></header>
+    <main id="main">
+        <div id="demoStage">
+            <canvas id="demoCanvas" tabindex="0" aria-label="Tower study. Walk with WASD or tap the floor. Approach a pedestal to open a game."></canvas>
+            <div class="demoHud demoTitle">
+                <div>
+                    <p class="eyebrow">Concept 1 · Tower study</p>
+                    <h1 class="goldText">The round room</h1>
+                </div>
+                <a class="demoBack" href="lair-demos/index.html">All demos</a>
+            </div>
+            <div class="demoHud demoHint" id="demoHint">WASD or tap the floor to walk<br>Approach a pedestal</div>
+            <div class="demoLabel" id="demoLabel"></div>
+            <div class="demoHud demoCard" id="demoCard" role="dialog" aria-live="polite">
+                <p class="eyebrow" id="cardEyebrow"></p>
+                <h2 id="cardTitle"></h2>
+                <p id="cardText"></p>
+                <div class="row" id="cardActions"></div>
+                <button class="srOnly" type="button" id="cardClose">Close</button>
+            </div>
+            <div class="joy" id="joy" aria-hidden="true"><div class="joyKnob"></div></div>
+            <div class="demoHud demoBar">
+                <p class="demoScore" id="nearLabel">Walk the compass</p>
+                <div class="row" id="visitRow"></div>
+            </div>
+        </div>
+        <script type="module" src="lair-demos/tower.js"></script>
+    </main>
+    <script src="vendor/jquery.min.js"></script>
+    <script src="hazy-config.js"></script>
+    <script src="hazy.js"></script>
+    <script src="hazy-auth.js"></script>
+</body>
+</html>
