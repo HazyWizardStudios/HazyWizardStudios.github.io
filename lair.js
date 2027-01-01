@@ -100,7 +100,7 @@ manager.onProgress = (_url, loaded, total) => setProgress(0.08 + 0.72 * (loaded 
 manager.onError = (url) => window.lairFail('Could not load ' + url);
 
 const ktx2 = new KTX2Loader(manager).setTranscoderPath('./vendor/three/addons/libs/basis/').detectSupport(renderer);
-const gltfLoader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
+const gltfLoader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
 const hdrLoader = new HDRLoader(manager);
 
 function loadKTX(path, color) {
@@ -474,13 +474,16 @@ async function start() {
     resize();
     renderer.render(scene, camera);
 
-    const [hdr, deskGltf, polishGltf, lampGltf, bottleGltf, shelfGltf, woodDiff, woodNor, woodRough, woodAo, panelDiff, panelNor, panelRough, panelAo, leatherDiff, leatherNor, leatherRough, metalDiff, metalNor, metalRough, velvetNor, spookyFront, spookySpine, gunsFront, gunsSpine, angelsFront, angelsSpine, meridianFront, meridianSpine] = await Promise.all([
+    const [hdr, deskGltf, polishGltf, lampGltf, bottleGltf, shelfGltf, tomeGltf, arcadeGltf, booksGltf, woodDiff, woodNor, woodRough, woodAo, panelDiff, panelNor, panelRough, panelAo, leatherDiff, leatherNor, leatherRough, metalDiff, metalNor, metalRough, velvetNor, spookyFront, spookySpine, gunsFront, gunsSpine, angelsFront, angelsSpine, meridianFront, meridianSpine] = await Promise.all([
         loadHDR('lair/wooden_lounge_1k.hdr'),
         loadGLB('lair/models/desk.glb'),
         loadGLB('lair/models/polish_props.glb'),
         loadGLB('lair/models/vintage_oil_lamp.glb'),
         loadGLB('lair/models/wine_bottles_01.glb'),
         loadGLB('lair/models/wooden_display_shelves_01.glb'),
+        loadGLB('lair/models/tome_of_knowledge.glb'),
+        loadGLB('lair/models/arcade_cabinet.glb'),
+        loadGLB('lair/models/desk_books.glb'),
         loadKTX('lair/tex/dark_wood_diff.ktx2', true),
         loadKTX('lair/tex/dark_wood_nor.ktx2', false),
         loadKTX('lair/tex/dark_wood_rough.ktx2', false),
@@ -545,9 +548,8 @@ async function start() {
         mesh.material.emissiveIntensity = 0.55;
         mesh.material.needsUpdate = true;
     });
-    ['Spellbook', 'SpellPageL', 'SpellPageR', 'Arcade', 'ArcadeScreen', 'ArcadeMarquee', 'ArcadeBtn0', 'ArcadeBtn1', 'ArcadeBtn2'].forEach((name) => {
-        const obj = byName(name);
-        if (obj) obj.visible = false;
+    desk.traverse((obj) => {
+        if (/^(Spellbook|SpellPage|Arcade|BookStack)/.test(obj.name)) obj.visible = false;
     });
 
     const polish = polishGltf.scene;
@@ -575,64 +577,23 @@ async function start() {
     attractTex.colorSpace = THREE.SRGBColorSpace;
     function drawAttract(t) {
         const ctx = attractCtx;
-        ctx.fillStyle = '#061018';
+        ctx.fillStyle = '#12343c';
         ctx.fillRect(0, 0, 256, 192);
-        ctx.fillStyle = '#6FA7B2';
-        for (let i = 0; i < 14; i++) {
-            const y = 18 + i * 11;
-            ctx.fillRect(16, y, 40 + ((i * 29 + Math.floor(t * 20)) % 150), 5);
+        ctx.fillStyle = '#9fe7ef';
+        for (let i = 0; i < 8; i++) {
+            const y = 22 + i * 14;
+            ctx.fillRect(18, y, 70 + ((i * 29 + Math.floor(t * 20)) % 120), 7);
         }
         ctx.fillStyle = '#F6E2CA';
-        ctx.font = '22px sans-serif';
-        ctx.fillText(Math.floor(t * 2) % 2 ? 'INSERT COIN' : 'WISP CATCHER', 28, 168);
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText(Math.floor(t * 2) % 2 ? 'INSERT COIN' : 'WISP CATCHER', 22, 168);
         attractTex.needsUpdate = true;
     }
     drawAttract(0);
-    const cabScreen = polish.getObjectByName('CabScreen');
-    if (cabScreen) {
-        cabScreen.material = cabScreen.material.clone();
-        cabScreen.material.map = attractTex;
-        cabScreen.material.emissive = new THREE.Color(0x8fd0d8);
-        cabScreen.material.emissiveMap = attractTex;
-        cabScreen.material.emissiveIntensity = 1.4;
-    }
-    const marquee = polish.getObjectByName('CabMarquee');
-    if (marquee) {
-        marquee.material = marquee.material.clone();
-        const marqueeMap = canvasTex((ctx, w, h) => {
-            ctx.fillStyle = '#1a1208';
-            ctx.fillRect(0, 0, w, h);
-            ctx.fillStyle = '#F6E2CA';
-            ctx.font = 'bold 42px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('ARCADE', w / 2, h / 2 + 14);
-        }, 256, 96);
-        marqueeMap.wrapS = THREE.RepeatWrapping;
-        marqueeMap.repeat.x = -1;
-        marqueeMap.offset.x = 1;
-        marquee.material.map = marqueeMap;
-        marquee.material.emissive = new THREE.Color(0xffd27a);
-        marquee.material.emissiveMap = marquee.material.map;
-        marquee.material.emissiveIntensity = 1.8;
-    }
-    const emblem = polish.getObjectByName('TomeEmblem');
-    if (emblem) {
-        emblem.material = emblem.material.clone();
-        emblem.material.map = canvasTex((ctx, w, h) => {
-            ctx.fillStyle = '#3a2418';
-            ctx.fillRect(0, 0, w, h);
-            ctx.strokeStyle = '#CEAB67';
-            ctx.lineWidth = 8;
-            ctx.strokeRect(18, 18, w - 36, h - 36);
-            ctx.beginPath();
-            ctx.moveTo(w / 2, 48); ctx.lineTo(w / 2 + 46, h / 2); ctx.lineTo(w / 2, h - 48); ctx.lineTo(w / 2 - 46, h / 2);
-            ctx.closePath(); ctx.stroke();
-            ctx.fillStyle = '#F6E2CA';
-            ctx.beginPath(); ctx.arc(w / 2, h / 2, 16, 0, Math.PI * 2); ctx.fill();
-        });
-        emblem.material.metalness = 0.7;
-        emblem.material.roughness = 0.35;
-    }
+    ['TomeOfKnowledge', 'ArcadeCabinet', 'OldBookStack'].forEach((name) => {
+        const obj = polish.getObjectByName(name);
+        if (obj) obj.visible = false;
+    });
 
     const lamp = lampGltf.scene;
     lamp.scale.setScalar(0.18);
@@ -640,18 +601,19 @@ async function start() {
     scene.add(lamp);
     const bottles = bottleGltf.scene;
     bottles.scale.setScalar(0.12);
-    bottles.position.set(1.15, 1.16, 1.45);
+    bottles.position.set(-1.32, 1.16, 1.46);
     scene.add(bottles);
     const shelf = shelfGltf.scene;
     shelf.scale.setScalar(0.22);
-    shelf.position.set(1.18, 1.05, 1.48);
+    shelf.rotation.y = Math.PI;
+    shelf.position.set(-1.32, 1.05, 1.50);
     scene.add(shelf);
 
     const deskTop = byName('DeskTop');
     const deskPos = deskTop ? deskTop.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, 0.8, 0);
-    HOME.look.set(deskPos.x, deskPos.y + 0.28, deskPos.z - 0.15);
-    HOME.pos.set(deskPos.x + (smallScreen ? 0.08 : 0.02), deskPos.y + (smallScreen ? 0.82 : 0.58), deskPos.z - (smallScreen ? 2.85 : 1.72));
-    if (smallScreen) camera.fov = 70;
+    HOME.look.set(deskPos.x + (smallScreen ? 0.22 : 0), deskPos.y + 0.28, deskPos.z - 0.15);
+    HOME.pos.set(deskPos.x + (smallScreen ? 0.16 : 0.02), deskPos.y + (smallScreen ? 0.96 : 0.58), deskPos.z - (smallScreen ? 3.55 : 1.72));
+    if (smallScreen) camera.fov = 68;
     camPos.copy(HOME.pos); camLook.copy(HOME.look);
     wantPos.copy(HOME.pos); wantLook.copy(HOME.look);
     camera.position.copy(HOME.pos);
@@ -671,22 +633,65 @@ async function start() {
         obj.rotation.y = rotY;
         return obj;
     };
-    const tome = place('TomeOfKnowledge', 0.48, 0.04, -0.36, 0.12);
-    if (tome) {
-        tome.scale.set(1.15, 1.35, 1.15);
-        tome.rotation.x = -0.42;
+    const deskSurface = deskPos.y + 0.032;
+    const tome = tomeGltf.scene;
+    tome.position.set(deskPos.x + 0.42, deskSurface, deskPos.z - 0.28);
+    tome.rotation.y = 1.22;
+    tome.scale.setScalar(1.12);
+    scene.add(tome);
+    const cabinet = arcadeGltf.scene;
+    cabinet.position.set(deskPos.x + 0.96, deskSurface, deskPos.z + 0.18);
+    cabinet.rotation.y = Math.PI;
+    cabinet.scale.setScalar(0.92);
+    scene.add(cabinet);
+    const cabScreen = cabinet.getObjectByName('CabScreen');
+    if (cabScreen) {
+        cabScreen.material = new THREE.MeshBasicMaterial({
+            map: attractTex,
+            side: THREE.DoubleSide,
+            toneMapped: false
+        });
     }
-    const cabinet = place('ArcadeCabinet', 0.98, 0.0, 0.22, Math.PI);
-    if (cabinet) cabinet.scale.setScalar(1.08);
-    place('Armillary', -0.48, 0.02, 0.02);
-    place('QuillInk', 0.22, 0.02, -0.18);
-    place('WaxScroll', 0.42, 0.02, -0.28);
-    place('Hourglass', -0.18, 0.02, -0.12);
-    place('Telescope', 0.18, 0.02, -0.02, 0.8);
-    place('Skull', -0.72, 0.02, -0.28);
-    place('DripCandle', -0.62, 0.02, -0.16);
-    place('OldBookStack', 0.55, 0.02, 0.16, 0.15);
-    ['Armillary', 'QuillInk', 'WaxScroll', 'Hourglass', 'Telescope', 'Skull', 'DripCandle', 'OldBookStack'].forEach((name) => {
+    cabinet.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        if (obj.name !== 'CabSideL' && obj.name !== 'CabSideR' && obj.name !== 'CabDeckArt') return;
+        obj.material = obj.material.clone();
+        obj.material.emissive = new THREE.Color(0xffffff);
+        obj.material.emissiveMap = obj.material.map || null;
+        obj.material.emissiveIntensity = obj.name === 'CabDeckArt' ? 0.35 : 0.55;
+    });
+    const books = booksGltf.scene;
+    const leftBooks = books.getObjectByName('BookStackLeft');
+    const rightBooks = books.getObjectByName('BookStackRight');
+    if (leftBooks) {
+        leftBooks.position.set(deskPos.x - 0.38, deskSurface, deskPos.z - 0.22);
+        leftBooks.rotation.y = -0.35;
+        leftBooks.scale.setScalar(0.78);
+        scene.add(leftBooks);
+    }
+    if (rightBooks) {
+        rightBooks.position.set(deskPos.x + 0.58, deskSurface, deskPos.z + 0.18);
+        rightBooks.rotation.y = 0.25;
+        rightBooks.scale.setScalar(0.68);
+        rightBooks.children.forEach((child) => { child.position.x -= 0.6; });
+        scene.add(rightBooks);
+    }
+    [tome, cabinet, leftBooks, rightBooks].forEach((root) => {
+        if (!root) return;
+        root.traverse((obj) => {
+            if (!obj.isMesh) return;
+            obj.castShadow = !lowTier;
+            obj.receiveShadow = !lowTier;
+        });
+    });
+    place('Armillary', -0.48, 0.03, 0.02);
+    place('QuillInk', 0.22, 0.03, -0.18);
+    place('WaxScroll', 0.42, 0.03, -0.28);
+    place('Hourglass', -0.18, 0.03, -0.12);
+    place('Telescope', 0.18, 0.03, -0.02, 0.8);
+    place('Skull', -0.72, 0.03, -0.28);
+    place('DripCandle', -0.62, 0.03, -0.16);
+    ['Armillary', 'QuillInk', 'WaxScroll', 'Hourglass', 'Telescope', 'Skull', 'DripCandle'].forEach((name) => {
         const obj = polish.getObjectByName(name);
         if (obj) obj.scale.setScalar(1.7);
     });
@@ -722,14 +727,14 @@ async function start() {
         color: 0xCEAB67, metalness: 1, roughness: 0.34
     });
     const gameShelf = new THREE.Group();
-    const board = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.045, 0.26), shelfWood);
-    board.position.set(0, 1.38, 1.66);
-    const lip = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.05, 0.02), shelfBrass);
-    lip.position.set(0, 1.38, 1.535);
+    const board = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.04, 0.15), shelfWood);
+    board.position.set(-0.04, 1.42, 1.725);
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.045, 0.018), shelfBrass);
+    lip.position.set(-0.04, 1.42, 1.642);
     gameShelf.add(board, lip);
-    [-0.74, 0.74].forEach((x) => {
-        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.16), shelfBrass);
-        bracket.position.set(x, 1.28, 1.70);
+    [-0.66, 0.58].forEach((x) => {
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.14, 0.12), shelfBrass);
+        bracket.position.set(x, 1.33, 1.74);
         gameShelf.add(bracket);
     });
     const plaque = new THREE.Mesh(
@@ -751,7 +756,7 @@ async function start() {
             color: 0xCEAB67
         })
     );
-    plaque.position.set(0, 1.30, 1.518);
+    plaque.position.set(-0.04, 1.345, 1.628);
     gameShelf.add(plaque);
     gameShelf.traverse((obj) => {
         if (!obj.isMesh) return;
@@ -780,7 +785,7 @@ async function start() {
             new THREE.MeshStandardMaterial({ map: front, roughness: 0.55 })
         ];
         const box = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.43, 0.04), mats);
-        box.position.set(0.51 - i * 0.34, 1.62, 1.63);
+        box.position.set(0.44 - i * 0.32, 1.655, 1.72);
         box.castShadow = !lowTier;
         scene.add(box);
         boxes.push(box);
@@ -789,25 +794,18 @@ async function start() {
 
     const spareCandle = polish.getObjectByName('DripCandle')?.clone();
     if (spareCandle) {
-        spareCandle.position.set(deskPos.x + 0.72, deskPos.y + 0.02, deskPos.z - 0.34);
+        spareCandle.position.set(deskPos.x + 0.72, deskSurface, deskPos.z - 0.34);
         spareCandle.scale.setScalar(1.45);
         scene.add(spareCandle);
     }
-    const spareBooks = polish.getObjectByName('OldBookStack')?.clone();
-    if (spareBooks) {
-        spareBooks.position.set(deskPos.x - 0.58, deskPos.y + 0.02, deskPos.z - 0.42);
-        spareBooks.rotation.y = -0.2;
-        spareBooks.scale.setScalar(1.45);
-        scene.add(spareBooks);
-    }
     const spareGem = polish.getObjectByName('DeskGem')?.clone();
     if (spareGem) {
-        spareGem.position.set(deskPos.x - 0.28, deskPos.y + 0.02, deskPos.z - 0.40);
+        spareGem.position.set(deskPos.x - 0.28, deskSurface, deskPos.z - 0.40);
         scene.add(spareGem);
     }
     const spareScroll = polish.getObjectByName('WaxScroll')?.clone();
     if (spareScroll) {
-        spareScroll.position.set(deskPos.x + 0.08, deskPos.y + 0.02, deskPos.z - 0.50);
+        spareScroll.position.set(deskPos.x + 0.08, deskSurface, deskPos.z - 0.50);
         spareScroll.rotation.y = 0.4;
         spareScroll.scale.setScalar(1.4);
         scene.add(spareScroll);
@@ -837,7 +835,7 @@ async function start() {
     scene.add(new THREE.HemisphereLight(0x8ea0c4, 0x1a120c, 0.28));
     const shelfLight = new THREE.SpotLight(0xffe2b8, lowTier ? 4 : 7, 4, Math.PI / 5, 0.5, 1.1);
     shelfLight.position.set(0, 2.15, 0.7);
-    shelfLight.target.position.set(0, 1.62, 1.64);
+    shelfLight.target.position.set(-0.04, 1.66, 1.72);
     scene.add(shelfLight, shelfLight.target);
 
     const dust = makeDust();
@@ -917,7 +915,7 @@ async function start() {
         const ease = 1 - Math.pow(0.04, dt);
         camPos.lerp(wantPos, ease);
         camLook.lerp(wantLook, ease);
-        const baseFov = smallScreen ? 70 : (lowTier ? 58 : 46);
+        const baseFov = smallScreen ? 68 : (lowTier ? 58 : 46);
         const wantFov = focused ? baseFov + 4 : baseFov;
         camera.fov += (wantFov - camera.fov) * ease;
         camera.updateProjectionMatrix();
