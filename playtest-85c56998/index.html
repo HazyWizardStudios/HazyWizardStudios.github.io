@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Prototypes, internal playtest · Hazy Wizard Studios</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0B0D12">
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <link rel="stylesheet" href="../hazy.css">
+    <style>
+        .playtestNote{max-width:62ch;color:var(--color-text-dim)}
+        .playtestControls{margin:0;padding:0;list-style:none;display:grid;gap:.35rem;color:var(--color-text-dim);font-size:.95rem}
+        .playtestControls li{padding-left:1.1rem;position:relative}
+        .playtestControls li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--color-gold);background:rgba(206,171,103,.25)}
+        .playtestFoot{margin-top:var(--space-7);padding:var(--space-5) 0 var(--space-7);border-top:1px solid rgba(206,171,103,.22);color:var(--color-text-dim);font-size:.95rem}
+        #siteHeader .brand{pointer-events:none}
+    </style>
+</head>
+<body data-page="playtest">
+    <header id="siteHeader">
+        <div class="wrap">
+            <span class="brand">
+                <span class="brandName">Hazy Wizard<small>STUDIOS</small></span>
+            </span>
+            <p class="mono dim" style="margin:0">Internal playtest</p>
+        </div>
+    </header>
+    <main id="main">
+        <section class="pageHero" style="position:relative;overflow:hidden">
+            <div class="sunburst"></div>
+            <div class="wrap stack" style="position:relative">
+                <p class="eyebrow">Game jam builds</p>
+                <h1 class="goldText">Jam Prototypes, internal playtest</h1>
+                <p class="lede">Three early jam prototypes for internal playtesting. These are unlisted builds, not public releases.</p>
+                <p class="playtestNote">These are early prototypes with placeholder art and no music. Expect rough edges, missing polish, and unfinished content.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:1rem">
+            <div class="wrap grid grid3">
+                <article class="card">
+                    <span class="badge badgeDev">Prototype</span>
+                    <h3>Rite Gallery</h3>
+                    <p>A roguelite FPS with JRPG-style boss battles that play out as shooting galleries.</p>
+                    <h4>Controls</h4>
+                    <ul class="playtestControls">
+                        <li>Mouse and keyboard</li>
+                        <li>Click to capture the mouse (pointer lock)</li>
+                    </ul>
+                    <div class="cardFoot">
+                        <span>three.js · FPS</span>
+                        <a class="btn btnGold btnSmall" href="rite-gallery/">Play</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badgeDev">Prototype</span>
+                    <h3>Patchwork Muster</h3>
+                    <p>Wizard battle-world grid tactics: draft three teams, then fight across the board.</p>
+                    <h4>Controls</h4>
+                    <ul class="playtestControls">
+                        <li>Mouse</li>
+                    </ul>
+                    <div class="cardFoot">
+                        <span>Tactics · Draft</span>
+                        <a class="btn btnGold btnSmall" href="patchwork-muster/">Play</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <span class="badge badgeDev">Prototype</span>
+                    <h3>Axiom Drift</h3>
+                    <p>A Mega Man-style robot metroidvania: explore, fight, and unlock new abilities.</p>
+                    <h4>Controls</h4>
+                    <ul class="playtestControls">
+                        <li>Keyboard or gamepad</li>
+                        <li>Arrows or A/D to move</li>
+                        <li>Z, K, or Space to jump</li>
+                        <li>X or J to fire; tap or hold to charge</li>
+                        <li>C, L, or Shift to dash after the core</li>
+                        <li>M to mute</li>
+                    </ul>
+                    <div class="cardFoot">
+                        <span>Action · Metroidvania</span>
+                        <a class="btn btnGold btnSmall" href="axiom-drift/">Play</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="playtestFoot">
+        <div class="wrap">
+            <p>Internal playtest only. Please do not share this page.</p>
+        </div>
+    </footer>
+</body>
+</html>
