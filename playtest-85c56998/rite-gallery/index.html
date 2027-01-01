@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rite Gallery: a first-person roguelite where boss fights become turn-based shooting galleries."
+    />
+    <title>Rite Gallery</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23120e0c'/%3E%3Ccircle cx='16' cy='18' r='7' fill='%23e08a3c'/%3E%3Cpath d='M16 4 L19 12 H13 Z' fill='%234ec4a8'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-CUHRqWhd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DHKCsggU.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view"></canvas>
+      <div id="vignette"></div>
+      <div id="hurt"></div>
+      <div id="crosshair" aria-hidden="true"></div>
+      <div id="hitmarker" aria-hidden="true"></div>
+      <div id="hud" hidden>
+        <div class="hud-top">
+          <div>
+            <div class="eyebrow" id="room-label">Wick Hall</div>
+            <div id="objective">Clear the hall</div>
+          </div>
+          <div class="hud-stats">
+            <div class="bar-block">
+              <span>HP</span>
+              <div class="bar"><i id="hp-fill"></i></div>
+              <b id="hp-text">100</b>
+            </div>
+            <div class="bar-block">
+              <span>MP</span>
+              <div class="bar mp"><i id="mp-fill"></i></div>
+              <b id="mp-text">10</b>
+            </div>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div>
+            <div class="eyebrow" id="weapon-name">Lantern Pistol</div>
+            <div id="ammo-text">10 / 48</div>
+          </div>
+          <div id="vial-text">Vials 2</div>
+          <div id="weapon-slots"></div>
+        </div>
+        <div id="banner" hidden></div>
+        <div id="floaters"></div>
+      </div>
+      <div id="lock-hint" hidden>Click to take the lantern · mouse look needs a click</div>
+      <div id="overlay"></div>
+    </div>
+  </body>
+</html>
