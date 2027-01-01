@@ -8,10 +8,16 @@ Poly Haven asks that projects using their library say so; this note is that cred
 
 - HDRI: Wooden Lounge, by Greg Zaal
 - Textures: Dark Wood, Dark Paneled Wood, Fabric Leather 02, Velour Velvet, Metal Plate 02
-- Models: Vintage Oil Lamp, Wine Bottles 01, Wooden Display Shelves 01
+- Model: Vintage Oil Lamp
 - Model: Book Encyclopedia Set 01, by John Malcolm
 
 https://polyhaven.com
+
+## ambientCG (CC0)
+
+- Texture: Paper005, used for the parchment scroll
+
+https://ambientcg.com
 
 ## Three.js
 
@@ -29,4 +35,4 @@ The boxes use a generic Hazy Wizard Studios badge. They do not use Nintendo or S
 
 ## Original work
 
-Desk, gramophone, Tome of Knowledge, arcade cabinet, game boxes, wall shelf, candle, crystal stand, desk trinkets, and room shell were modeled or drawn for this page. The arcade attract screen, arcade marquee and side art, tome emblem, shelf plaque, crystal headlines, and Meridian box cover are drawn for this page. The desk book stacks use volumes from Poly Haven's Book Encyclopedia Set 01.
+Desk, gramophone, Tome of Knowledge, arcade cabinet, game boxes, wall shelves, candle, crystal stand, quill and inkwell, parchment scroll, desk trinkets, and room shell were modeled or drawn for this page. The arcade attract screen, arcade marquee and side art, tome emblem, shelf plaque, crystal headlines, and Meridian box cover are drawn for this page. The desk book stacks use volumes from Poly Haven's Book Encyclopedia Set 01.

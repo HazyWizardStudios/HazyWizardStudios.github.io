@@ -474,16 +474,16 @@ async function start() {
     resize();
     renderer.render(scene, camera);
 
-    const [hdr, deskGltf, polishGltf, lampGltf, bottleGltf, shelfGltf, tomeGltf, arcadeGltf, booksGltf, woodDiff, woodNor, woodRough, woodAo, panelDiff, panelNor, panelRough, panelAo, leatherDiff, leatherNor, leatherRough, metalDiff, metalNor, metalRough, velvetNor, spookyFront, spookySpine, gunsFront, gunsSpine, angelsFront, angelsSpine, meridianFront, meridianSpine] = await Promise.all([
+    const [hdr, deskGltf, polishGltf, lampGltf, tomeGltf, arcadeGltf, booksGltf, quillGltf, scrollGltf, woodDiff, woodNor, woodRough, woodAo, panelDiff, panelNor, panelRough, panelAo, leatherDiff, leatherNor, leatherRough, metalDiff, metalNor, metalRough, velvetNor, spookyFront, spookySpine, gunsFront, gunsSpine, angelsFront, angelsSpine, meridianFront, meridianSpine] = await Promise.all([
         loadHDR('lair/wooden_lounge_1k.hdr'),
         loadGLB('lair/models/desk.glb'),
         loadGLB('lair/models/polish_props.glb'),
         loadGLB('lair/models/vintage_oil_lamp.glb'),
-        loadGLB('lair/models/wine_bottles_01.glb'),
-        loadGLB('lair/models/wooden_display_shelves_01.glb'),
         loadGLB('lair/models/tome_of_knowledge.glb'),
         loadGLB('lair/models/arcade_cabinet.glb'),
         loadGLB('lair/models/desk_books.glb'),
+        loadGLB('lair/models/quill_inkwell.glb'),
+        loadGLB('lair/models/parchment_scroll.glb'),
         loadKTX('lair/tex/dark_wood_diff.ktx2', true),
         loadKTX('lair/tex/dark_wood_nor.ktx2', false),
         loadKTX('lair/tex/dark_wood_rough.ktx2', false),
@@ -590,7 +590,7 @@ async function start() {
         attractTex.needsUpdate = true;
     }
     drawAttract(0);
-    ['TomeOfKnowledge', 'ArcadeCabinet', 'OldBookStack'].forEach((name) => {
+    ['TomeOfKnowledge', 'ArcadeCabinet', 'OldBookStack', 'QuillInk', 'WaxScroll'].forEach((name) => {
         const obj = polish.getObjectByName(name);
         if (obj) obj.visible = false;
     });
@@ -599,16 +599,6 @@ async function start() {
     lamp.scale.setScalar(0.18);
     lamp.position.set(-1.15, 0.81, -0.42);
     scene.add(lamp);
-    const bottles = bottleGltf.scene;
-    bottles.scale.setScalar(0.12);
-    bottles.position.set(-1.32, 1.16, 1.46);
-    scene.add(bottles);
-    const shelf = shelfGltf.scene;
-    shelf.scale.setScalar(0.22);
-    shelf.rotation.y = Math.PI;
-    shelf.position.set(-1.32, 1.05, 1.50);
-    scene.add(shelf);
-
     const deskTop = byName('DeskTop');
     const deskPos = deskTop ? deskTop.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, 0.8, 0);
     HOME.look.set(deskPos.x + (smallScreen ? 0.22 : 0), deskPos.y + 0.28, deskPos.z - 0.15);
@@ -635,7 +625,7 @@ async function start() {
     };
     const deskSurface = deskPos.y + 0.032;
     const tome = tomeGltf.scene;
-    tome.position.set(deskPos.x + 0.42, deskSurface, deskPos.z - 0.28);
+    tome.position.set(deskPos.x + 0.40, deskSurface, deskPos.z - 0.34);
     tome.rotation.y = 1.22;
     tome.scale.setScalar(1.12);
     scene.add(tome);
@@ -670,7 +660,7 @@ async function start() {
         scene.add(leftBooks);
     }
     if (rightBooks) {
-        rightBooks.position.set(deskPos.x + 0.58, deskSurface, deskPos.z + 0.18);
+        rightBooks.position.set(deskPos.x + 0.42, deskSurface, deskPos.z + 0.30);
         rightBooks.rotation.y = 0.25;
         rightBooks.scale.setScalar(0.68);
         rightBooks.children.forEach((child) => { child.position.x -= 0.6; });
@@ -685,15 +675,45 @@ async function start() {
         });
     });
     place('Armillary', -0.48, 0.03, 0.02);
-    place('QuillInk', 0.22, 0.03, -0.18);
-    place('WaxScroll', 0.42, 0.03, -0.28);
-    place('Hourglass', -0.18, 0.03, -0.12);
-    place('Telescope', 0.18, 0.03, -0.02, 0.8);
+    place('Hourglass', -0.22, 0.03, 0.34);
+    place('Telescope', -0.64, 0.03, 0.30, 1.15);
     place('Skull', -0.72, 0.03, -0.28);
     place('DripCandle', -0.62, 0.03, -0.16);
-    ['Armillary', 'QuillInk', 'WaxScroll', 'Hourglass', 'Telescope', 'Skull', 'DripCandle'].forEach((name) => {
+    const quill = quillGltf.scene;
+    quill.position.set(deskPos.x - 0.16, deskSurface, deskPos.z - 0.46);
+    quill.rotation.y = 0.18;
+    quill.scale.setScalar(1.42);
+    scene.add(quill);
+    const scroll = scrollGltf.scene;
+    scroll.position.set(deskPos.x + 1.00, deskSurface + 0.002, deskPos.z - 0.22);
+    scroll.rotation.y = Math.PI + 0.18;
+    scroll.scale.setScalar(1.10);
+    scene.add(scroll);
+    [quill, scroll].forEach((root) => {
+        root.traverse((obj) => {
+            if (!obj.isMesh) return;
+            obj.castShadow = !lowTier;
+            obj.receiveShadow = !lowTier;
+            if (obj.name === 'QuillVane' && obj.material) {
+                obj.material.transparent = true;
+                obj.material.alphaTest = 0.22;
+                obj.material.depthWrite = true;
+                obj.material.side = THREE.DoubleSide;
+                obj.material.color = new THREE.Color(0xf0e2c8);
+                obj.material.roughness = 0.62;
+            } else if (obj.material && obj.material.transparent) {
+                obj.material.depthWrite = false;
+            }
+        });
+    });
+    ['Armillary', 'Hourglass', 'Telescope', 'Skull', 'DripCandle'].forEach((name) => {
         const obj = polish.getObjectByName(name);
         if (obj) obj.scale.setScalar(1.7);
+    });
+    const shelfShift = 0.175;
+    ['PotionShelf', 'Potion0', 'Potion1', 'Potion2', 'PotionNeck0', 'PotionNeck1', 'PotionNeck2'].forEach((name) => {
+        const obj = byName(name);
+        if (obj) obj.position.z += shelfShift;
     });
     const hourGlass = polish.getObjectByName('HourGlass');
     if (hourGlass) {
@@ -706,12 +726,14 @@ async function start() {
     }
     const vials = polish.getObjectByName('GlowVial0');
     if (vials) {
-        polish.getObjectByName('GlowVial0').position.set(deskPos.x + 0.46, deskPos.y + 0.02, deskPos.z + 0.12);
-        polish.getObjectByName('GlowVial1').position.set(deskPos.x + 0.52, deskPos.y + 0.02, deskPos.z + 0.16);
-        polish.getObjectByName('GlowVial2').position.set(deskPos.x + 0.58, deskPos.y + 0.02, deskPos.z + 0.11);
+        polish.getObjectByName('GlowVial0').position.set(deskPos.x + 0.30, deskSurface + 0.035, deskPos.z + 0.40);
+        polish.getObjectByName('GlowVial1').position.set(deskPos.x + 0.36, deskSurface + 0.035, deskPos.z + 0.44);
+        polish.getObjectByName('GlowVial2').position.set(deskPos.x + 0.42, deskSurface + 0.035, deskPos.z + 0.39);
     }
     const gem = polish.getObjectByName('DeskGem');
-    if (gem) gem.position.set(deskPos.x + 0.18, deskPos.y + 0.02, deskPos.z - 0.12);
+    if (gem) gem.position.set(deskPos.x + 0.02, deskSurface, deskPos.z - 0.34);
+    const relic = byName('Relic1');
+    if (relic) relic.position.set(deskPos.x + 0.74, deskSurface + 0.02, deskPos.z - 0.14);
 
     ['DecoFrame', 'DecoFan', 'Papers', 'Paper1', 'Paper2', 'PanelSpooky', 'PanelGuns', 'PanelAngels', 'PanelMeridian', 'PanelSpookyRim', 'PanelGunsRim', 'PanelAngelsRim', 'PanelMeridianRim'].forEach((name) => {
         const obj = byName(name);
@@ -765,6 +787,65 @@ async function start() {
     });
     scene.add(gameShelf);
 
+    const wallShelf = (x, y, zBack, width) => {
+        const group = new THREE.Group();
+        const depth = 0.16;
+        const boardMesh = new THREE.Mesh(new THREE.BoxGeometry(width, 0.032, depth), shelfWood);
+        boardMesh.position.set(x, y, zBack - depth * 0.5);
+        const lipMesh = new THREE.Mesh(new THREE.BoxGeometry(width, 0.028, 0.016), shelfBrass);
+        lipMesh.position.set(x, y, zBack - depth + 0.004);
+        group.add(boardMesh, lipMesh);
+        [-width * 0.38, width * 0.38].forEach((dx) => {
+            const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.12, 0.11), shelfBrass);
+            bracket.position.set(x + dx, y - 0.07, zBack - 0.055);
+            group.add(bracket);
+        });
+        group.traverse((obj) => {
+            if (!obj.isMesh) return;
+            obj.castShadow = !lowTier;
+            obj.receiveShadow = !lowTier;
+        });
+        scene.add(group);
+        return y + 0.016;
+    };
+    const wallFront = 1.805;
+    [-0.10, 0.10].forEach((dx) => {
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.12, 0.11), shelfBrass);
+        bracket.position.set(1.18 + dx, 1.08, wallFront - 0.055);
+        bracket.castShadow = !lowTier;
+        scene.add(bracket);
+    });
+    const rightShelfY = wallShelf(-1.28, 1.15, wallFront, 0.62);
+    ['Potion0', 'Potion1', 'Potion2'].forEach((name, i) => {
+        const src = byName(name);
+        if (!src) return;
+        const copy = src.clone();
+        copy.position.set(-1.46 + i * 0.12, rightShelfY + 0.10, wallFront - 0.08);
+        scene.add(copy);
+        const neck = byName(`PotionNeck${i}`);
+        if (!neck) return;
+        const neckCopy = neck.clone();
+        neckCopy.position.set(-1.46 + i * 0.12, rightShelfY + 0.20, wallFront - 0.08);
+        scene.add(neckCopy);
+    });
+    const rightSkull = polish.getObjectByName('Skull')?.clone();
+    if (rightSkull) {
+        rightSkull.position.set(-1.08, rightShelfY + 0.02, wallFront - 0.08);
+        rightSkull.rotation.y = 0.4;
+        rightSkull.scale.setScalar(1.05);
+        scene.add(rightSkull);
+    }
+    if (rightBooks) {
+        const shelfBooks = rightBooks.clone();
+        shelfBooks.position.set(-1.30, rightShelfY + 0.01, wallFront - 0.08);
+        shelfBooks.rotation.y = 0.2;
+        shelfBooks.scale.setScalar(0.70);
+        scene.add(shelfBooks);
+    }
+    const rightShelfLight = new THREE.PointLight(0xffd2a0, lowTier ? 0.55 : 1.05, 1.8, 2);
+    rightShelfLight.position.set(-1.28, 1.38, 1.48);
+    scene.add(rightShelfLight);
+
     const boxArt = {
         spooky: [spookyFront, spookySpine],
         guns: [gunsFront, gunsSpine],
@@ -794,23 +875,15 @@ async function start() {
 
     const spareCandle = polish.getObjectByName('DripCandle')?.clone();
     if (spareCandle) {
-        spareCandle.position.set(deskPos.x + 0.72, deskSurface, deskPos.z - 0.34);
+        spareCandle.position.set(deskPos.x + 0.76, deskSurface, deskPos.z - 0.56);
         spareCandle.scale.setScalar(1.45);
         scene.add(spareCandle);
     }
     const spareGem = polish.getObjectByName('DeskGem')?.clone();
     if (spareGem) {
-        spareGem.position.set(deskPos.x - 0.28, deskSurface, deskPos.z - 0.40);
+        spareGem.position.set(deskPos.x - 0.08, deskSurface, deskPos.z - 0.28);
         scene.add(spareGem);
     }
-    const spareScroll = polish.getObjectByName('WaxScroll')?.clone();
-    if (spareScroll) {
-        spareScroll.position.set(deskPos.x + 0.08, deskSurface, deskPos.z - 0.50);
-        spareScroll.rotation.y = 0.4;
-        spareScroll.scale.setScalar(1.4);
-        scene.add(spareScroll);
-    }
-
     const crystalHot = crystal;
     markHot(crystalHot, { kind: 'site', id: 'news', label: 'Crystal ball', ...focusFor(crystal, 0.85) });
     if (tome) markHot(tome, { kind: 'site', id: 'wiki', label: 'Tome of Knowledge', ...focusFor(tome, 0.7) });
