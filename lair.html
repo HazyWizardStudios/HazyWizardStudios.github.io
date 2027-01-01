@@ -17,15 +17,45 @@
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="hazy.css">
     <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+    <script>
+    window.LAIR_BOOT = false;
+    window.lairFail = function(message){
+        var box = document.getElementById('lairLoadError');
+        var text = document.getElementById('lairLoadErrorText');
+        if (text) text.textContent = message || 'The lair script could not start.';
+        if (box) box.hidden = false;
+        var bar = document.getElementById('lairLoadBar');
+        if (bar) bar.style.width = '100%';
+    };
+    window.addEventListener('error', function(event){
+        if (!window.LAIR_BOOT) {
+            window.lairFail('The lair could not load. If this page is open from a simple local server, .js files must be served as JavaScript.');
+        }
+    });
+    setTimeout(function(){
+        if (!window.LAIR_BOOT) window.lairFail('The lair script did not start. Check that JavaScript modules can load from this server.');
+    }, 12000);
+    </script>
 </head>
 <body data-page="lair" class="lairPage">
-<!--Header-->
     <header id="siteHeader"></header>
-<!--Main-->
     <main id="main">
-<!--Lair stage-->
         <div id="lairStage">
-            <canvas id="lairCanvas" tabindex="0" aria-label="3D wizard's lair. Drag to look around. Use the Explore button to visit objects."></canvas>
+            <canvas id="lairCanvas" tabindex="0" aria-label="3D wizard's desk. Hover or tap an object, then open it."></canvas>
+
+            <div id="lairLoader" role="status" aria-live="polite">
+                <div class="lairLoaderCard">
+                    <p class="eyebrow">Hazy Wizard Studios</p>
+                    <h1 class="goldText">The Wizard's Lair</h1>
+                    <p class="dim" id="lairLoadLabel">Lighting the desk</p>
+                    <div class="lairLoadTrack" aria-hidden="true"><div id="lairLoadBar"></div></div>
+                    <p class="mono" id="lairLoadPct">0%</p>
+                    <div id="lairLoadError" hidden>
+                        <p id="lairLoadErrorText"></p>
+                        <p><a href="games.html">Games</a> · <a href="wiki.html">Wiki</a> · <a href="arcade.html">Arcade</a> · <a href="news.html">News</a></p>
+                    </div>
+                </div>
+            </div>
 
             <div class="lairHud lairTitle">
                 <div>
@@ -34,36 +64,46 @@
                 </div>
             </div>
 
-            <div class="lairHud lairHint" id="lairHint"><span class="dragIcon">✋</span>Drag to look around<br>Tap what glows</div>
-
+            <div class="lairHud lairHint" id="lairHint">Hover or tap an object<br>Tap again to open it</div>
             <div class="lairLabel" id="lairLabel"></div>
 
             <div class="lairHud lairCard" id="lairCard" role="dialog" aria-live="polite">
                 <p class="eyebrow" id="cardEyebrow"></p>
                 <h2 id="cardTitle"></h2>
                 <p id="cardText"></p>
-                <div class="row">
-                    <a class="btn btnGold btnSmall" id="cardLink" href="#">Go</a>
-                    <button class="btn btnSmall" type="button" id="cardClose">Close</button>
-                </div>
+                <div class="row" id="cardActions"></div>
+                <button class="srOnly" type="button" id="cardClose">Close</button>
             </div>
 
-            <div class="lairHud" id="poiMenu" aria-label="Points of interest"></div>
+            <div class="lairHud" id="poiMenu" aria-label="Desk objects"></div>
 
             <div class="lairHud lairBar">
-                <div class="row" role="group" aria-label="Time of day">
-                    <button class="btn isActive" type="button" data-mood="midnight">Midnight</button>
-                    <button class="btn" type="button" data-mood="dusk">Dusk</button>
-                    <button class="btn" type="button" data-mood="arcane">Arcane</button>
+                <div class="row">
+                    <button class="btn" type="button" id="sitBack">Sit back</button>
                 </div>
                 <div class="row">
                     <button class="btn" type="button" id="poiButton" aria-expanded="false" aria-controls="poiMenu">Explore ✦</button>
                 </div>
             </div>
+
+            <div class="lairFallback" id="lairFallback" hidden>
+                <h2>The lair needs WebGL</h2>
+                <p class="dim">Your browser couldn't start 3D graphics. The desk still leads to the same places.</p>
+                <div class="row" style="justify-content:center">
+                    <a class="btn btnGold" href="spooky-investigation.html">Spooky Investigation</a>
+                    <a class="btn" href="only-guns.html">Only Guns</a>
+                    <a class="btn" href="no-angels.html">No Angels</a>
+                    <a class="btn" href="proving-grounds.html">Proving Grounds</a>
+                    <a class="btn" href="wiki.html">Wiki</a>
+                    <a class="btn" href="arcade.html">Arcade</a>
+                    <a class="btn" href="no-angels-radio.html">Radio</a>
+                    <a class="btn" href="news.html">News</a>
+                </div>
+            </div>
         </div>
         <script type="module" src="lair.js"></script>
     </main>
-<!--Footer-->
+    <footer id="siteFooter"></footer>
     <script src="vendor/jquery.min.js"></script>
     <script src="hazy-config.js"></script>
     <script src="hazy.js"></script>
