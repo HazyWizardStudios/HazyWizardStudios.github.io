@@ -35,10 +35,11 @@ const GAMES = [
     { id: 'meridian', name: 'Meridian: Proving Grounds', status: 'In development · Coming later', pitch: 'Fight waves of monsters. Level up. Get better gear. The first game in the Meridian world, and it starts with one rule: prove yourself.', page: 'proving-grounds.html', pageLabel: 'See Proving Grounds' }
 ];
 const SITE = {
-    wiki: { title: 'Wiki', eyebrow: 'Lore + rules', text: 'Crown and Blood rules and Meridian lore, kept by studio officers.', href: 'wiki.html', cta: 'Open the wiki' },
+    wiki: { title: 'Tome of Knowledge', eyebrow: 'Lore + rules', text: 'Crown and Blood rules and Meridian lore, kept by studio officers.', href: 'wiki.html', cta: 'Open the wiki' },
     arcade: { title: 'Arcade', eyebrow: 'Browser cabinets', text: 'Bite-sized browser games with leaderboards. Wick & Wand and Wisp Catcher are playable now.', href: 'arcade.html', cta: 'Open the Arcade' },
     radio: { title: 'No Angels Radio', eyebrow: 'Eight stations', text: 'Tejano, corridos, pop country, outlaw country, chopped and screwed, worship rock, indie and 80s synth, playing in your browser.', href: 'no-angels-radio.html', cta: 'Open the radio' },
-    news: { title: 'News', eyebrow: 'Devlog', text: 'Dispatches from the studio: development updates on the games in the workshop.', href: 'news.html', cta: 'Read the news' }
+    news: { title: 'News', eyebrow: 'Devlog', text: 'Dispatches from the studio: development updates on the games in the workshop.', href: 'news.html', cta: 'Read the news' },
+    games: { title: 'Games', eyebrow: 'The workshop', text: 'Every Hazy Wizard Studios project, from the games in development to the experiments in the vault.', href: 'games.html', cta: 'See the games' }
 };
 
 function setProgress(ratio, text) {
@@ -114,6 +115,16 @@ function loadKTX(path, color) {
 }
 function loadGLB(path) {
     return new Promise((resolve, reject) => gltfLoader.load(path, resolve, undefined, reject));
+}
+const texLoader = new THREE.TextureLoader(manager);
+function loadTex(path) {
+    return new Promise((resolve, reject) => {
+        texLoader.load(path, (tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = lowTier ? 2 : 8;
+            resolve(tex);
+        }, undefined, reject);
+    });
 }
 function loadHDR(path) {
     return new Promise((resolve, reject) => hdrLoader.load(path, resolve, undefined, reject));
@@ -222,10 +233,31 @@ function buildComposer() {
 const hotspots = [];
 function markHot(object, data) {
     object.traverse((child) => {
-        if (child.isMesh) child.userData.hot = data;
+        if (!child.isMesh) return;
+        child.userData.hot = data;
+        if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            const cloned = mats.map((mat) => mat.clone());
+            child.material = Array.isArray(child.material) ? cloned : cloned[0];
+            const lead = cloned[0];
+            child.userData.baseEmissive = lead.emissive ? lead.emissive.clone() : new THREE.Color(0x000000);
+            child.userData.baseIntensity = lead.emissiveIntensity || 0;
+        }
     });
     object.userData.hot = data;
     hotspots.push(object);
+}
+function setHighlight(object, on) {
+    if (!object) return;
+    object.traverse((child) => {
+        if (!child.isMesh || !child.material) return;
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach((mat) => {
+            if (!mat.emissive) return;
+            mat.emissive.copy(on ? new THREE.Color(0xCEAB67) : child.userData.baseEmissive);
+            mat.emissiveIntensity = on ? Math.max(0.45, child.userData.baseIntensity) : child.userData.baseIntensity;
+        });
+    });
 }
 
 function applyMaps(root, maps) {
@@ -388,7 +420,12 @@ function showLabel(obj) {
 
 canvas.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
-    hover = pick(e);
+    const next = pick(e);
+    if (hover !== next) {
+        setHighlight(hover, false);
+        setHighlight(next, true);
+        hover = next;
+    }
     canvas.classList.toggle('isHot', !!hover);
     showLabel(hover);
     if (hover && !reduceMotion) focusOn(hover);
@@ -408,9 +445,10 @@ async function start() {
     resize();
     renderer.render(scene, camera);
 
-    const [hdr, deskGltf, lampGltf, bottleGltf, shelfGltf, woodDiff, woodNor, woodRough, woodAo, panelDiff, panelNor, panelRough, panelAo, leatherDiff, leatherNor, leatherRough, metalDiff, metalNor, metalRough, velvetNor] = await Promise.all([
+    const [hdr, deskGltf, polishGltf, lampGltf, bottleGltf, shelfGltf, woodDiff, woodNor, woodRough, woodAo, panelDiff, panelNor, panelRough, panelAo, leatherDiff, leatherNor, leatherRough, metalDiff, metalNor, metalRough, velvetNor, spookyFront, spookySpine, gunsFront, gunsSpine, angelsFront, angelsSpine, meridianFront, meridianSpine] = await Promise.all([
         loadHDR('lair/wooden_lounge_1k.hdr'),
         loadGLB('lair/models/desk.glb'),
+        loadGLB('lair/models/polish_props.glb'),
         loadGLB('lair/models/vintage_oil_lamp.glb'),
         loadGLB('lair/models/wine_bottles_01.glb'),
         loadGLB('lair/models/wooden_display_shelves_01.glb'),
@@ -428,7 +466,15 @@ async function start() {
         loadKTX('lair/tex/metal_plate_02_diff.ktx2', true),
         loadKTX('lair/tex/metal_plate_02_nor.ktx2', false),
         loadKTX('lair/tex/metal_plate_02_rough.ktx2', false),
-        loadKTX('lair/tex/velour_velvet_nor.ktx2', false)
+        loadKTX('lair/tex/velour_velvet_nor.ktx2', false),
+        loadTex('lair/boxes/spooky-front.jpg'),
+        loadTex('lair/boxes/spooky-spine.jpg'),
+        loadTex('lair/boxes/guns-front.jpg'),
+        loadTex('lair/boxes/guns-spine.jpg'),
+        loadTex('lair/boxes/angels-front.jpg'),
+        loadTex('lair/boxes/angels-spine.jpg'),
+        loadTex('lair/boxes/meridian-front.jpg'),
+        loadTex('lair/boxes/meridian-spine.jpg')
     ]);
 
     setProgress(0.86, 'Setting the room');
@@ -469,20 +515,93 @@ async function start() {
         mesh.material.emissiveIntensity = 0.55;
         mesh.material.needsUpdate = true;
     });
-    const cab = byName('Arcade');
-    if (cab && cab.isMesh) {
-        cab.material = cab.material.clone();
-        cab.material.color = new THREE.Color(0x12151c);
-        cab.material.roughness = 0.4;
-        cab.material.metalness = 0.28;
+    ['Spellbook', 'SpellPageL', 'SpellPageR', 'Arcade', 'ArcadeScreen', 'ArcadeMarquee', 'ArcadeBtn0', 'ArcadeBtn1', 'ArcadeBtn2'].forEach((name) => {
+        const obj = byName(name);
+        if (obj) obj.visible = false;
+    });
+
+    const polish = polishGltf.scene;
+    polish.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        const mat = obj.material;
+        if (mat.name === 'TomeLeather') {
+            mat.map = maps.leather.diff; mat.normalMap = maps.leather.nor; mat.roughnessMap = maps.leather.rough;
+            mat.color = new THREE.Color(0x8a5538); mat.roughness = 0.62; mat.metalness = 0.04;
+        } else if (mat.name === 'TomeBrass') {
+            mat.map = maps.metal.diff; mat.normalMap = maps.metal.nor; mat.roughnessMap = maps.metal.rough;
+            mat.color = new THREE.Color(0xCEAB67); mat.metalness = 1; mat.roughness = 0.32;
+        }
+        mat.envMapIntensity = 0.9;
+        mat.needsUpdate = true;
+        obj.castShadow = !lowTier;
+        obj.receiveShadow = !lowTier;
+    });
+    scene.add(polish);
+
+    const attract = document.createElement('canvas');
+    attract.width = 256; attract.height = 192;
+    const attractCtx = attract.getContext('2d');
+    const attractTex = new THREE.CanvasTexture(attract);
+    attractTex.colorSpace = THREE.SRGBColorSpace;
+    function drawAttract(t) {
+        const ctx = attractCtx;
+        ctx.fillStyle = '#061018';
+        ctx.fillRect(0, 0, 256, 192);
+        ctx.fillStyle = '#6FA7B2';
+        for (let i = 0; i < 14; i++) {
+            const y = 18 + i * 11;
+            ctx.fillRect(16, y, 40 + ((i * 29 + Math.floor(t * 20)) % 150), 5);
+        }
+        ctx.fillStyle = '#F6E2CA';
+        ctx.font = '22px sans-serif';
+        ctx.fillText(Math.floor(t * 2) % 2 ? 'INSERT COIN' : 'WISP CATCHER', 28, 168);
+        attractTex.needsUpdate = true;
     }
-    const screen = byName('ArcadeScreen');
-    if (screen) {
-        screen.material = screen.material.clone();
-        screen.material.map = arcadeTexture();
-        screen.material.emissive = new THREE.Color(0x6FA7B2);
-        screen.material.emissiveIntensity = 0.8;
-        screen.material.emissiveMap = screen.material.map;
+    drawAttract(0);
+    const cabScreen = polish.getObjectByName('CabScreen');
+    if (cabScreen) {
+        cabScreen.material = cabScreen.material.clone();
+        cabScreen.material.map = attractTex;
+        cabScreen.material.emissive = new THREE.Color(0x8fd0d8);
+        cabScreen.material.emissiveMap = attractTex;
+        cabScreen.material.emissiveIntensity = 1.4;
+    }
+    const marquee = polish.getObjectByName('CabMarquee');
+    if (marquee) {
+        marquee.material = marquee.material.clone();
+        const marqueeMap = canvasTex((ctx, w, h) => {
+            ctx.fillStyle = '#1a1208';
+            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = '#F6E2CA';
+            ctx.font = 'bold 42px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ARCADE', w / 2, h / 2 + 14);
+        }, 256, 96);
+        marqueeMap.wrapS = THREE.RepeatWrapping;
+        marqueeMap.repeat.x = -1;
+        marqueeMap.offset.x = 1;
+        marquee.material.map = marqueeMap;
+        marquee.material.emissive = new THREE.Color(0xffd27a);
+        marquee.material.emissiveMap = marquee.material.map;
+        marquee.material.emissiveIntensity = 1.8;
+    }
+    const emblem = polish.getObjectByName('TomeEmblem');
+    if (emblem) {
+        emblem.material = emblem.material.clone();
+        emblem.material.map = canvasTex((ctx, w, h) => {
+            ctx.fillStyle = '#3a2418';
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = '#CEAB67';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(18, 18, w - 36, h - 36);
+            ctx.beginPath();
+            ctx.moveTo(w / 2, 48); ctx.lineTo(w / 2 + 46, h / 2); ctx.lineTo(w / 2, h - 48); ctx.lineTo(w / 2 - 46, h / 2);
+            ctx.closePath(); ctx.stroke();
+            ctx.fillStyle = '#F6E2CA';
+            ctx.beginPath(); ctx.arc(w / 2, h / 2, 16, 0, Math.PI * 2); ctx.fill();
+        });
+        emblem.material.metalness = 0.7;
+        emblem.material.roughness = 0.35;
     }
 
     const lamp = lampGltf.scene;
@@ -501,8 +620,8 @@ async function start() {
     const deskTop = byName('DeskTop');
     const deskPos = deskTop ? deskTop.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, 0.8, 0);
     HOME.look.set(deskPos.x, deskPos.y + 0.28, deskPos.z - 0.15);
-    HOME.pos.set(deskPos.x + 0.02, deskPos.y + (smallScreen ? 0.7 : 0.58), deskPos.z - (smallScreen ? 2.15 : 1.72));
-    if (smallScreen) camera.fov = 64;
+    HOME.pos.set(deskPos.x + (smallScreen ? 0.08 : 0.02), deskPos.y + (smallScreen ? 0.82 : 0.58), deskPos.z - (smallScreen ? 2.85 : 1.72));
+    if (smallScreen) camera.fov = 70;
     camPos.copy(HOME.pos); camLook.copy(HOME.look);
     wantPos.copy(HOME.pos); wantLook.copy(HOME.look);
     camera.position.copy(HOME.pos);
@@ -510,15 +629,93 @@ async function start() {
 
     function focusFor(obj, dist) {
         const look = obj.getWorldPosition(new THREE.Vector3());
-        const focus = look.clone().add(new THREE.Vector3(0, 0.16, -dist));
-        return { look, focus };
+        const focus = HOME.pos.clone().lerp(look, 0.28);
+        focus.y += 0.04;
+        const aim = HOME.look.clone().lerp(look, 0.42);
+        return { look: aim, focus };
     }
+    const place = (name, x, y, z, rotY = 0) => {
+        const obj = polish.getObjectByName(name);
+        if (!obj) return null;
+        obj.position.set(deskPos.x + x, deskPos.y + y, deskPos.z + z);
+        obj.rotation.y = rotY;
+        return obj;
+    };
+    const tome = place('TomeOfKnowledge', 0.48, 0.04, -0.36, 0.12);
+    if (tome) {
+        tome.scale.set(1.15, 1.35, 1.15);
+        tome.rotation.x = -0.42;
+    }
+    const cabinet = place('ArcadeCabinet', 0.98, 0.0, 0.22, Math.PI);
+    if (cabinet) cabinet.scale.setScalar(1.08);
+    place('Armillary', -0.48, 0.02, 0.02);
+    place('QuillInk', 0.22, 0.02, -0.18);
+    place('WaxScroll', 0.42, 0.02, -0.28);
+    place('Hourglass', -0.18, 0.02, -0.12);
+    place('Telescope', 0.18, 0.02, -0.02, 0.8);
+    place('Skull', -0.72, 0.02, -0.28);
+    place('DripCandle', -0.62, 0.02, -0.16);
+    place('OldBookStack', 0.55, 0.02, 0.16, 0.15);
+    ['Armillary', 'QuillInk', 'WaxScroll', 'Hourglass', 'Telescope', 'Skull', 'DripCandle', 'OldBookStack'].forEach((name) => {
+        const obj = polish.getObjectByName(name);
+        if (obj) obj.scale.setScalar(1.7);
+    });
+    const hourGlass = polish.getObjectByName('HourGlass');
+    if (hourGlass) {
+        hourGlass.material = hourGlass.material.clone();
+        hourGlass.material.color = new THREE.Color(0xd7e4f2);
+        hourGlass.material.emissive = new THREE.Color(0x000000);
+        hourGlass.material.transparent = true;
+        hourGlass.material.opacity = 0.35;
+        hourGlass.material.roughness = 0.08;
+    }
+    const vials = polish.getObjectByName('GlowVial0');
+    if (vials) {
+        polish.getObjectByName('GlowVial0').position.set(deskPos.x + 0.46, deskPos.y + 0.02, deskPos.z + 0.12);
+        polish.getObjectByName('GlowVial1').position.set(deskPos.x + 0.52, deskPos.y + 0.02, deskPos.z + 0.16);
+        polish.getObjectByName('GlowVial2').position.set(deskPos.x + 0.58, deskPos.y + 0.02, deskPos.z + 0.11);
+    }
+    const gem = polish.getObjectByName('DeskGem');
+    if (gem) gem.position.set(deskPos.x + 0.18, deskPos.y + 0.02, deskPos.z - 0.12);
+
+    const boxArt = {
+        spooky: [spookyFront, spookySpine],
+        guns: [gunsFront, gunsSpine],
+        angels: [angelsFront, angelsSpine],
+        meridian: [meridianFront, meridianSpine]
+    };
+    const boxes = [];
+    GAMES.forEach((game, i) => {
+        const [frontSrc, spineSrc] = boxArt[game.id];
+        const front = frontSrc.clone();
+        const spine = spineSrc.clone();
+        const edge = new THREE.MeshStandardMaterial({ color: 0x1a140e, roughness: 0.7 });
+        const mats = [
+            new THREE.MeshStandardMaterial({ map: spine, roughness: 0.65 }),
+            edge,
+            edge, edge,
+            edge,
+            new THREE.MeshStandardMaterial({ map: front, roughness: 0.55 })
+        ];
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.22, 0.028), mats);
+        box.position.set(deskPos.x - 0.02 - i * 0.17, deskPos.y + 0.13, deskPos.z - 0.48);
+        box.rotation.y = -0.08;
+        box.castShadow = !lowTier;
+        scene.add(box);
+        boxes.push(box);
+        markHot(box, { kind: 'game', id: game.id, label: game.name, ...focusFor(box, 0.7) });
+    });
+
     const crystalHot = crystal;
     markHot(crystalHot, { kind: 'game', id: 'spooky', label: 'Crystal ball', ...focusFor(crystal, 0.85) });
-    [['Spellbook', 'wiki', 'Spellbook'], ['Arcade', 'arcade', 'Arcade cabinet'], ['Gramophone', 'radio', 'Gramophone'], ['Papers', 'news', 'News clippings']].forEach(([name, id, labelText]) => {
+    if (tome) markHot(tome, { kind: 'site', id: 'wiki', label: 'Tome of Knowledge', ...focusFor(tome, 0.7) });
+    if (cabinet) markHot(cabinet, { kind: 'site', id: 'arcade', label: 'Arcade cabinet', ...focusFor(cabinet, 0.7) });
+    [['Gramophone', 'radio', 'Gramophone'], ['Papers', 'news', 'News clippings']].forEach(([name, id, labelText]) => {
         const obj = byName(name);
         if (obj) markHot(obj, { kind: 'site', id, label: labelText, ...focusFor(obj, 0.7) });
     });
+    const decoFrame = byName('DecoFrame');
+    if (decoFrame) markHot(decoFrame, { kind: 'site', id: 'games', label: 'Games', ...focusFor(decoFrame, 0.9) });
     Object.entries(panelMap).forEach(([meshName, id]) => {
         const obj = byName(meshName);
         if (!obj) return;
@@ -542,12 +739,30 @@ async function start() {
     scene.add(new THREE.HemisphereLight(0x8ea0c4, 0x1a120c, 0.28));
 
     const dust = makeDust();
-    const shaft = new THREE.Mesh(
-        new THREE.ConeGeometry(0.55, 1.8, 20, 1, true),
-        new THREE.MeshBasicMaterial({ color: 0xffe2b0, transparent: true, opacity: 0.045, depthWrite: false, side: THREE.DoubleSide })
-    );
-    shaft.position.set(-0.7, 1.7, 0.2);
-    shaft.rotation.z = 0.35;
+    const shaftMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        uniforms: { time: { value: 0 } },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `
+            uniform float time; varying vec2 vUv;
+            void main(){
+                float radial = pow(max(1.0 - abs(vUv.x - 0.5) * 2.0, 0.0), 2.4);
+                float along = smoothstep(0.0, 0.12, vUv.y) * (1.0 - smoothstep(0.7, 1.0, vUv.y));
+                float dust = 0.72 + 0.28 * sin(vUv.y * 28.0 + time * 0.7 + vUv.x * 9.0);
+                float a = radial * along * dust * 0.12;
+                gl_FragColor = vec4(1.0, 0.84, 0.58, a);
+            }`
+    });
+    const shaft = new THREE.Group();
+    const beamA = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.8), shaftMat);
+    const beamB = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.8), shaftMat);
+    beamB.rotation.y = Math.PI / 2;
+    shaft.add(beamA, beamB);
+    shaft.position.set(-0.55, 1.65, 0.15);
+    shaft.rotation.z = 0.28;
     scene.add(shaft);
 
     const poiMenu = document.getElementById('poiMenu');
@@ -597,8 +812,13 @@ async function start() {
             }
         }
         const breathe = reduceMotion ? 0 : Math.sin(clock.t * 0.7) * 0.012;
-        camPos.lerp(wantPos, 1 - Math.pow(0.0008, dt));
-        camLook.lerp(wantLook, 1 - Math.pow(0.0008, dt));
+        const ease = 1 - Math.pow(0.04, dt);
+        camPos.lerp(wantPos, ease);
+        camLook.lerp(wantLook, ease);
+        const baseFov = smallScreen ? 70 : (lowTier ? 58 : 46);
+        const wantFov = focused ? baseFov + 4 : baseFov;
+        camera.fov += (wantFov - camera.fov) * ease;
+        camera.updateProjectionMatrix();
         camera.position.copy(camPos);
         camera.position.y += breathe;
         camera.lookAt(camLook);
@@ -607,6 +827,12 @@ async function start() {
             crystal.userData.inner.material.uniforms.time.value = clock.t;
             crystal.rotation.y = clock.t * 0.15;
             dust.rotation.y = clock.t * 0.02;
+            const arm = polish.getObjectByName('Armillary');
+            if (arm) arm.rotation.y = clock.t * 0.25;
+            const sand = polish.getObjectByName('HourSand');
+            if (sand) sand.position.y = 0.07 + Math.sin(clock.t * 0.6) * 0.008;
+            drawAttract(clock.t);
+            shaftMat.uniforms.time.value = clock.t;
         }
         if (bokeh && focused) {
             const dist = camera.position.distanceTo(focused.getWorldPosition(new THREE.Vector3()));

@@ -16,6 +16,16 @@ https://polyhaven.com
 
 three.js r184, MIT license. Loaders and post-processing passes are vendored under `/vendor/three`.
 
+## Game box art
+
+Box covers use existing site images:
+- Spooky Investigation: `img/spooky/cover.jpg`
+- Only Guns: `img/only-guns/granton-rooftop.jpg`
+- No Angels: Criminal Trespass: `img/no-angels/cover.jpg`
+- Meridian: Proving Grounds: original text-and-emblem cover drawn for this page. No images from `img/proving-grounds/`.
+
+The boxes use a generic Hazy Wizard Studios badge. They do not use Nintendo or SNES logos, seals, or trademarks.
+
 ## Original work
 
-Desk, gramophone, arcade cabinet, deco frame, spellbook, candle, crystal stand, and room shell were modeled for this page. Panel glyphs and the arcade screen are drawn in the browser.
+Desk, gramophone, Tome of Knowledge, arcade cabinet, game boxes, deco frame, candle, crystal stand, desk trinkets, and room shell were modeled or drawn for this page. The arcade attract screen, tome emblem, and Meridian box cover are drawn for this page.
