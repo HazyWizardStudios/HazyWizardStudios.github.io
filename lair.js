@@ -254,8 +254,13 @@ function setHighlight(object, on) {
         const mats = Array.isArray(child.material) ? child.material : [child.material];
         mats.forEach((mat) => {
             if (!mat.emissive) return;
+            if (mat.map || mat.transmission) {
+                mat.emissive.copy(child.userData.baseEmissive);
+                mat.emissiveIntensity = child.userData.baseIntensity;
+                return;
+            }
             mat.emissive.copy(on ? new THREE.Color(0xCEAB67) : child.userData.baseEmissive);
-            mat.emissiveIntensity = on ? Math.max(0.45, child.userData.baseIntensity) : child.userData.baseIntensity;
+            mat.emissiveIntensity = on ? Math.max(0.7, child.userData.baseIntensity) : child.userData.baseIntensity;
         });
     });
 }
@@ -298,6 +303,16 @@ function makeCrystal(position) {
             attenuationColor: new THREE.Color(0xf4f7fb), attenuationDistance: 1.4
         })
     );
+    const headlineTex = canvasTex((ctx, w, h) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(246,226,202,0.98)';
+        ctx.font = 'bold 26px Georgia';
+        ctx.textAlign = 'center';
+        ['A new home, fit for a wizard', 'Only Guns internal demo', 'Crown and Blood rules update'].forEach((line, i) => {
+            ctx.fillText(line, w / 2, 78 + i * 52);
+        });
+    }, 512, 256);
+    headlineTex.wrapS = THREE.RepeatWrapping;
     const inner = new THREE.Mesh(
         new THREE.SphereGeometry(0.145, 24, 16),
         new THREE.ShaderMaterial({
@@ -316,8 +331,16 @@ function makeCrystal(position) {
                 }`
         })
     );
-    group.add(glass, inner);
+    const headlines = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: headlineTex, transparent: true, opacity: 0, depthWrite: false, depthTest: false
+    }));
+    headlines.scale.set(0.34, 0.17, 1);
+    headlines.position.y = 0.045;
+    headlines.renderOrder = 8;
+    group.add(glass, inner, headlines);
     group.userData.inner = inner;
+    group.userData.headlines = headlines;
+    group.userData.glass = glass;
     scene.add(group);
     return group;
 }
@@ -371,6 +394,7 @@ const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 let hover = null;
 let focused = null;
+let crystalBall = null;
 const camPos = HOME.pos.clone();
 const camLook = HOME.look.clone();
 let wantPos = HOME.pos.clone();
@@ -386,8 +410,8 @@ function pick(e) {
     const hits = raycaster.intersectObjects(hotspots, true);
     for (const hit of hits) {
         let o = hit.object;
-        while (o && !o.userData.hot) o = o.parent;
-        if (o && o.userData.hot) return o;
+        while (o && !hotspots.includes(o)) o = o.parent;
+        if (o) return o;
     }
     return null;
 }
@@ -424,6 +448,11 @@ canvas.addEventListener('pointermove', (e) => {
     if (hover !== next) {
         setHighlight(hover, false);
         setHighlight(next, true);
+        if (crystalBall && crystalBall.userData.headlines) {
+            crystalBall.userData.headlines.material.opacity = next === crystalBall ? 0.96 : 0;
+            const glassMat = crystalBall.userData.glass && crystalBall.userData.glass.material;
+            if (glassMat && glassMat.transmission !== undefined) glassMat.transmission = next === crystalBall ? 0.72 : (lowTier ? 0 : 0.92);
+        }
         hover = next;
     }
     canvas.classList.toggle('isHot', !!hover);
@@ -501,6 +530,7 @@ async function start() {
     const stand = byName('CrystalStand');
     const standPos = stand ? stand.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, 0.9, 0);
     const crystal = makeCrystal(standPos.clone().add(new THREE.Vector3(0, 0.24, 0)));
+    crystalBall = crystal;
 
     const panelMap = {
         PanelSpooky: 'spooky', PanelGuns: 'guns', PanelAngels: 'angels', PanelMeridian: 'meridian'
@@ -678,6 +708,58 @@ async function start() {
     const gem = polish.getObjectByName('DeskGem');
     if (gem) gem.position.set(deskPos.x + 0.18, deskPos.y + 0.02, deskPos.z - 0.12);
 
+    ['DecoFrame', 'DecoFan', 'Papers', 'Paper1', 'Paper2', 'PanelSpooky', 'PanelGuns', 'PanelAngels', 'PanelMeridian', 'PanelSpookyRim', 'PanelGunsRim', 'PanelAngelsRim', 'PanelMeridianRim'].forEach((name) => {
+        const obj = byName(name);
+        if (obj) obj.visible = false;
+    });
+
+    const shelfWood = new THREE.MeshStandardMaterial({
+        map: maps.wood.diff, normalMap: maps.wood.nor, roughnessMap: maps.wood.rough,
+        roughness: 1, metalness: 0.04
+    });
+    const shelfBrass = new THREE.MeshStandardMaterial({
+        map: maps.metal.diff, normalMap: maps.metal.nor, roughnessMap: maps.metal.rough,
+        color: 0xCEAB67, metalness: 1, roughness: 0.34
+    });
+    const gameShelf = new THREE.Group();
+    const board = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.045, 0.26), shelfWood);
+    board.position.set(0, 1.38, 1.66);
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.05, 0.02), shelfBrass);
+    lip.position.set(0, 1.38, 1.535);
+    gameShelf.add(board, lip);
+    [-0.74, 0.74].forEach((x) => {
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.16), shelfBrass);
+        bracket.position.set(x, 1.28, 1.70);
+        gameShelf.add(bracket);
+    });
+    const plaque = new THREE.Mesh(
+        new THREE.BoxGeometry(0.42, 0.08, 0.014),
+        new THREE.MeshStandardMaterial({
+            map: canvasTex((ctx, w, h) => {
+                ctx.fillStyle = '#2a2114';
+                ctx.fillRect(0, 0, w, h);
+                ctx.strokeStyle = '#CEAB67';
+                ctx.lineWidth = 6;
+                ctx.strokeRect(8, 8, w - 16, h - 16);
+                ctx.fillStyle = '#F6E2CA';
+                ctx.font = 'bold 28px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('ALL GAMES', w / 2, h / 2 + 10);
+            }, 256, 64),
+            metalness: 0.55,
+            roughness: 0.38,
+            color: 0xCEAB67
+        })
+    );
+    plaque.position.set(0, 1.30, 1.518);
+    gameShelf.add(plaque);
+    gameShelf.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = !lowTier;
+        obj.receiveShadow = !lowTier;
+    });
+    scene.add(gameShelf);
+
     const boxArt = {
         spooky: [spookyFront, spookySpine],
         guns: [gunsFront, gunsSpine],
@@ -697,31 +779,47 @@ async function start() {
             edge,
             new THREE.MeshStandardMaterial({ map: front, roughness: 0.55 })
         ];
-        const box = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.22, 0.028), mats);
-        box.position.set(deskPos.x - 0.02 - i * 0.17, deskPos.y + 0.13, deskPos.z - 0.48);
-        box.rotation.y = -0.08;
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.43, 0.04), mats);
+        box.position.set(0.51 - i * 0.34, 1.62, 1.63);
         box.castShadow = !lowTier;
         scene.add(box);
         boxes.push(box);
         markHot(box, { kind: 'game', id: game.id, label: game.name, ...focusFor(box, 0.7) });
     });
 
+    const spareCandle = polish.getObjectByName('DripCandle')?.clone();
+    if (spareCandle) {
+        spareCandle.position.set(deskPos.x + 0.72, deskPos.y + 0.02, deskPos.z - 0.34);
+        spareCandle.scale.setScalar(1.45);
+        scene.add(spareCandle);
+    }
+    const spareBooks = polish.getObjectByName('OldBookStack')?.clone();
+    if (spareBooks) {
+        spareBooks.position.set(deskPos.x - 0.58, deskPos.y + 0.02, deskPos.z - 0.42);
+        spareBooks.rotation.y = -0.2;
+        spareBooks.scale.setScalar(1.45);
+        scene.add(spareBooks);
+    }
+    const spareGem = polish.getObjectByName('DeskGem')?.clone();
+    if (spareGem) {
+        spareGem.position.set(deskPos.x - 0.28, deskPos.y + 0.02, deskPos.z - 0.40);
+        scene.add(spareGem);
+    }
+    const spareScroll = polish.getObjectByName('WaxScroll')?.clone();
+    if (spareScroll) {
+        spareScroll.position.set(deskPos.x + 0.08, deskPos.y + 0.02, deskPos.z - 0.50);
+        spareScroll.rotation.y = 0.4;
+        spareScroll.scale.setScalar(1.4);
+        scene.add(spareScroll);
+    }
+
     const crystalHot = crystal;
-    markHot(crystalHot, { kind: 'game', id: 'spooky', label: 'Crystal ball', ...focusFor(crystal, 0.85) });
+    markHot(crystalHot, { kind: 'site', id: 'news', label: 'Crystal ball', ...focusFor(crystal, 0.85) });
     if (tome) markHot(tome, { kind: 'site', id: 'wiki', label: 'Tome of Knowledge', ...focusFor(tome, 0.7) });
     if (cabinet) markHot(cabinet, { kind: 'site', id: 'arcade', label: 'Arcade cabinet', ...focusFor(cabinet, 0.7) });
-    [['Gramophone', 'radio', 'Gramophone'], ['Papers', 'news', 'News clippings']].forEach(([name, id, labelText]) => {
-        const obj = byName(name);
-        if (obj) markHot(obj, { kind: 'site', id, label: labelText, ...focusFor(obj, 0.7) });
-    });
-    const decoFrame = byName('DecoFrame');
-    if (decoFrame) markHot(decoFrame, { kind: 'site', id: 'games', label: 'Games', ...focusFor(decoFrame, 0.9) });
-    Object.entries(panelMap).forEach(([meshName, id]) => {
-        const obj = byName(meshName);
-        if (!obj) return;
-        const game = GAMES.find((g) => g.id === id);
-        markHot(obj, { kind: 'game', id, label: game.name, ...focusFor(obj, 0.95) });
-    });
+    const gramophone = byName('Gramophone');
+    if (gramophone) markHot(gramophone, { kind: 'site', id: 'radio', label: 'Gramophone', ...focusFor(gramophone, 0.7) });
+    markHot(plaque, { kind: 'site', id: 'games', label: 'All games', ...focusFor(plaque, 0.9) });
 
     const candle = byName('CandleFlame') || byName('Candle');
     const candlePos = candle ? candle.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(-1.1, 1.1, -0.4);
@@ -737,6 +835,10 @@ async function start() {
     key.castShadow = !lowTier;
     scene.add(key, key.target);
     scene.add(new THREE.HemisphereLight(0x8ea0c4, 0x1a120c, 0.28));
+    const shelfLight = new THREE.SpotLight(0xffe2b8, lowTier ? 4 : 7, 4, Math.PI / 5, 0.5, 1.1);
+    shelfLight.position.set(0, 2.15, 0.7);
+    shelfLight.target.position.set(0, 1.62, 1.64);
+    scene.add(shelfLight, shelfLight.target);
 
     const dust = makeDust();
     const shaftMat = new THREE.ShaderMaterial({
@@ -826,6 +928,7 @@ async function start() {
             candleLight.intensity = (lowTier ? 1.4 : 2.2) + Math.sin(clock.t * 11.0) * 0.18 + Math.sin(clock.t * 23.0) * 0.08;
             crystal.userData.inner.material.uniforms.time.value = clock.t;
             crystal.rotation.y = clock.t * 0.15;
+            if (crystal.userData.headlines) crystal.userData.headlines.material.rotation = Math.sin(clock.t * 0.8) * 0.12;
             dust.rotation.y = clock.t * 0.02;
             const arm = polish.getObjectByName('Armillary');
             if (arm) arm.rotation.y = clock.t * 0.25;

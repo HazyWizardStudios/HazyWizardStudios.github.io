@@ -28,4 +28,4 @@ The boxes use a generic Hazy Wizard Studios badge. They do not use Nintendo or S
 
 ## Original work
 
-Desk, gramophone, Tome of Knowledge, arcade cabinet, game boxes, deco frame, candle, crystal stand, desk trinkets, and room shell were modeled or drawn for this page. The arcade attract screen, tome emblem, and Meridian box cover are drawn for this page.
+Desk, gramophone, Tome of Knowledge, arcade cabinet, game boxes, wall shelf, candle, crystal stand, desk trinkets, and room shell were modeled or drawn for this page. The arcade attract screen, tome emblem, shelf plaque, crystal headlines, and Meridian box cover are drawn for this page.
